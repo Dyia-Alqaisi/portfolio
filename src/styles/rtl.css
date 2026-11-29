@@ -1,0 +1,17 @@
+/* Arabic / right-to-left adjustments. Layout uses logical properties, so most of it flips by itself. */
+[dir='rtl'] {
+  --font-display: 'IBM Plex Sans Arabic', 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif;
+}
+[dir='rtl'] body { line-height: 1.8; }
+[dir='rtl'] h1, [dir='rtl'] h2, [dir='rtl'] h3 { letter-spacing: 0; line-height: 1.3; }
+[dir='rtl'] .hero__name { letter-spacing: 0; line-height: 1.15; }
+[dir='rtl'] .eyebrow, [dir='rtl'] .exp__date, [dir='rtl'] .about__date, [dir='rtl'] .proj__kicker, [dir='rtl'] .about__label, [dir='rtl'] .cert span { letter-spacing: 0; font-family: var(--font-body); font-weight: 600; }
+
+/* Directional icons (arrows) point the other way. */
+[dir='rtl'] .i-dir { transform: scaleX(-1); }
+[dir='rtl'] .web:hover .i-dir { transform: scaleX(-1) translate(3px, -3px); }
+
+.lang-btn { font-family: 'IBM Plex Sans Arabic', var(--font-body); font-size: 15px; }
+.lang-btn[lang='en'] { font-family: var(--font-body); font-size: 12.5px; letter-spacing: .04em; }
+[dir='rtl'] .hero__stat dt { text-align: right; }

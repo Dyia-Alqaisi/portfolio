@@ -35,7 +35,7 @@ export default {
         <a class="icon-btn" href="mailto:${profile.links.email}" aria-label="Email">${icons.mail}</a>
       </div>
       <dl class="hero__stats hero__in">
-        ${hero.stats.map((s) => `<div class="hero__stat"><dt>${s.value}</dt><dd>${t(s.label)}</dd></div>`).join('')}
+        ${hero.stats.map((s) => `<div class="hero__stat"><dt dir="ltr">${s.value}</dt><dd>${t(s.label)}</dd></div>`).join('')}
       </dl>
     </div>
   </section>`,

@@ -10,7 +10,12 @@
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#05070d" />
     <script>
+      // Apply saved theme and language before first paint.
       try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+      try {
+        var l = new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang');
+        if (l === 'ar') { document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl'; }
+      } catch (e) {}
     </script>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

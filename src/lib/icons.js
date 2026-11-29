@@ -1,10 +1,10 @@
-// Inline SVG icons (stroke = currentColor).
-const s = (d, fill = false) =>
-  `<svg viewBox="0 0 24 24" aria-hidden="true" ${fill ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"'}>${d}</svg>`;
+// Inline SVG icons (stroke = currentColor). Class i-dir = flips in Arabic (RTL).
+const s = (d, fill = false, cls = '') =>
+  `<svg ${cls ? `class="${cls}" ` : ''}viewBox="0 0 24 24" aria-hidden="true" ${fill ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"'}>${d}</svg>`;
 
 export const icons = {
-  arrow: s('<path d="M5 12h14M13 6l6 6-6 6"/>'),
-  arrowUpRight: s('<path d="M7 17 17 7M8 7h9v9"/>'),
+  arrow: s('<path d="M5 12h14M13 6l6 6-6 6"/>', false, 'i-dir'),
+  arrowUpRight: s('<path d="M7 17 17 7M8 7h9v9"/>', false, 'i-dir'),
   download: s('<path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/>'),
   contact: s('<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17c.6-1.8 2-2.8 3.5-2.8s2.9 1 3.5 2.8M15 9h3M15 13h3"/>'),
   mail: s('<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>'),
