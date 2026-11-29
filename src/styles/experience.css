@@ -1,0 +1,19 @@
+.exp { display: grid; grid-template-columns: 0.8fr 1.6fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
+.exp__head { position: sticky; top: 110px; }
+.exp__list { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 18px; }
+.exp__list::before { content: ''; position: absolute; inset-block: 8px; inset-inline-start: 7px; width: 1px; background: linear-gradient(var(--accent), var(--line) 30%, var(--line)); }
+.exp__item { position: relative; padding-inline-start: 38px; display: grid; gap: 10px; }
+.exp__dot { position: absolute; inset-inline-start: 0; top: 4px; width: 15px; height: 15px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 12%, transparent); }
+.exp__date { font: 500 13px/1 var(--font-mono); color: var(--accent); letter-spacing: .04em; }
+.exp__card { padding: 24px 26px; display: grid; gap: 8px; }
+.exp__card:hover { transform: translateX(4px); }
+[dir='rtl'] .exp__card:hover { transform: translateX(-4px); }
+.exp__card h3 { font-size: 21px; font-weight: 600; }
+.exp__company { color: var(--muted); font-weight: 500; }
+.exp__company a { display: inline-flex; align-items: center; gap: 4px; color: var(--text); }
+.exp__company a:hover { color: var(--accent); }
+.exp__company svg { width: 15px; height: 15px; }
+.exp__text { color: var(--muted); }
+.exp__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+
+@media (max-width: 900px) { .exp { grid-template-columns: 1fr; } .exp__head { position: static; } }

@@ -1,5 +1,7 @@
 // Page sections, top to bottom. Each section is { id, render() => html, init?() }.
 // To add a section: create src/sections/<name>.js and add it to this list.
 import hero from './hero.js';
+import about from './about.js';
+import experience from './experience.js';
 
-export const sections = [hero];
+export const sections = [hero, about, experience];
