@@ -9,9 +9,10 @@ export const hero = {
     { en: 'LLM & RAG pipelines', ar: 'أنظمة نماذج لغوية و RAG' },
     { en: 'AI agents that do real work', ar: 'وكلاء ذكاء اصطناعي ينجزون عملاً حقيقياً' },
     { en: 'edge AI on tiny chips', ar: 'ذكاء اصطناعي على شرائح صغيرة' },
+    { en: 'cloud architectures that scale', ar: 'معماريات سحابية قابلة للتوسّع' },
   ],
   lead: {
-    en: 'AI Engineer in Amman. I turn models into working systems — from training and evaluation to agents, embedded devices and the cloud they run on.', ar: 'من عمّان، أحوّل النماذج إلى أنظمة تعمل فعلاً — من التدريب والتقييم إلى الوكلاء والأجهزة المدمجة والسحابة التي تعمل عليها.',
+    en: 'I design, train and ship AI systems — computer vision, LLM/RAG and agents — and architect the cloud they run on. Built for production, measured with real numbers.', ar: 'أصمّم أنظمة الذكاء الاصطناعي وأدرّبها وأطلقها — رؤية حاسوبية ونماذج لغوية و RAG ووكلاء — وأصمّم السحابة التي تعمل عليها. مبنية للإنتاج، ومقاسة بأرقام حقيقية.',
   },
   cta: {
     work: { en: 'View my work', ar: 'شاهد أعمالي' },

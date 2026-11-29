@@ -2,7 +2,7 @@
 export const profile = {
   name: { en: 'Dyia Alqaisi', ar: 'ضياء القيسي' },
   initials: 'DA',
-  role: { en: 'AI Engineer', ar: 'هندسة الذكاء الاصطناعي' },
+  role: { en: 'AI Engineer & Cloud Solutions', ar: 'هندسة الذكاء الاصطناعي والحلول السحابية' },
   location: { en: 'Amman, Jordan', ar: 'عمّان، الأردن' },
   cv: 'Dyia_Alqaisi_CV.pdf', // file in /public
   vcard: 'Dyia_Alqaisi.vcf', // file in /public
@@ -21,7 +21,6 @@ export const nav = [
   { id: 'about', label: { en: 'About', ar: 'نبذة' } },
   { id: 'experience', label: { en: 'Experience', ar: 'الخبرات' } },
   { id: 'work', label: { en: 'Work', ar: 'المشاريع' } },
-  { id: 'creative', label: { en: 'Creative', ar: 'الإبداع' } },
   { id: 'skills', label: { en: 'Skills', ar: 'المهارات' } },
   { id: 'contact', label: { en: 'Contact', ar: 'تواصل' } },
 ];
