@@ -1,6 +1,6 @@
 // Contact section. Links themselves live in profile.js.
 export const contact = {
-  eyebrow: { en: '06 / Contact', ar: '06 / تواصل' },
+  eyebrow: { en: '05 / Contact', ar: '05 / تواصل' },
   title: { en: 'Let’s build something useful.', ar: 'لنبنِ شيئاً مفيداً.' },
   text: { en: 'Open to AI engineering and cloud solution roles. The fastest way to reach me is email or WhatsApp.', ar: 'أرحّب بفرص العمل في هندسة الذكاء الاصطناعي والحلول السحابية. أسرع طريقة للتواصل: البريد الإلكتروني أو واتساب.' },
   labels: {

@@ -69,6 +69,14 @@ Branch names: `feat/…` new things, `fix/…` corrections, `content/…` text-o
   Make the small copy with: `ffmpeg -i in.mp4 -vf scale=540:-2 -crf 28 -c:a aac -b:a 64k -movflags +faststart name.mp4`
 - **New section**: create `src/sections/name.js` and add it to `src/sections/index.js`.
 
+## The 3D particle system (motion)
+
+- `src/gl/shapes.js` — the shapes: `core`, `network`, `signals`, `cloud`, `embedding`, `ring` (+ size/orientation in `SHAPE_META`).
+- A section picks its shape with `data-shape="network"` and contains one empty `<div data-stage>`; the particles fly to that box.
+- `data-shape-scrub` on a section = the previous shape transforms into this one while you scroll (hero → about).
+- `src/gl/shaders.js` — look of the particles (size, pulses, glow). `src/lib/motion.js` — text reveals and scroll triggers.
+- Users with "reduce motion" turned on get a still version automatically.
+
 ## If something breaks
 
 - The PR check is red → the site was not changed. Open the check's log, fix on the same branch, push again.

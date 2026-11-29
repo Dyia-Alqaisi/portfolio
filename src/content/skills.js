@@ -1,6 +1,6 @@
 // Skills, certifications and soft skills.
 export const skills = {
-  eyebrow: { en: '05 / Toolkit', ar: '05 / الأدوات' },
+  eyebrow: { en: '04 / Toolkit', ar: '04 / الأدوات' },
   title: { en: 'Skills & credentials', ar: 'المهارات والشهادات' },
   groups: [
     { name: { en: 'AI & Machine Learning', ar: 'الذكاء الاصطناعي وتعلّم الآلة' }, items: ['Python', 'NumPy', 'Pandas', 'Supervised learning', 'Deep learning', 'CNNs', 'Transfer learning', 'TensorFlow / Keras', 'PyTorch', 'scikit-learn'] },

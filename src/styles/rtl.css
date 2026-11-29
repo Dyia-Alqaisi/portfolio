@@ -15,3 +15,4 @@
 .lang-btn { font-family: 'IBM Plex Sans Arabic', var(--font-body); font-size: 15px; }
 .lang-btn[lang='en'] { font-family: var(--font-body); font-size: 12.5px; letter-spacing: .04em; }
 [dir='rtl'] .hero__stat dt { text-align: right; }
+[dir='rtl'] .about__focus, [dir='rtl'] .exp__tags, [dir='rtl'] .proj__tags, [dir='rtl'] .pipe__k { font-family: var(--font-body); letter-spacing: 0; }

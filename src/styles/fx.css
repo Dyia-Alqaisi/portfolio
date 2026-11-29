@@ -1,0 +1,40 @@
+/* WebGL stage, grain, preloader, cursor. */
+#gl { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
+#main, .footer { position: relative; z-index: 1; }
+.nav { z-index: 50; }
+
+.grain {
+  position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(6) infinite;
+}
+[data-theme='light'] .grain { opacity: .035; }
+@keyframes grain { 0%{background-position:0 0} 20%{background-position:-37px 21px} 40%{background-position:29px -43px} 60%{background-position:-17px -11px} 80%{background-position:41px 33px} 100%{background-position:0 0} }
+
+.split-line { overflow: clip; padding: .12em 0 .06em; margin: -.12em 0 -.06em; }
+
+/* Preloader */
+.pre { position: fixed; inset: 0; z-index: 90; background: var(--bg); display: grid; place-items: center; clip-path: inset(0 0 0 0); }
+.pre__inner { display: grid; gap: 14px; width: min(86vw, 520px); }
+.pre__mask { overflow: hidden; }
+.pre__name { display: block; font: 600 clamp(36px, 7vw, 64px)/1 var(--font-display); letter-spacing: -0.04em; }
+.pre__line { display: block; height: 1px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transform-origin: left; transform: scaleX(0); }
+[dir='rtl'] .pre__line { transform-origin: right; }
+.js-motion:not(.pre-done) body { overflow: hidden; }
+
+/* Cursor */
+.has-cursor, .has-cursor a, .has-cursor button { cursor: none; }
+.cursor-dot, .cursor-ring { position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; border-radius: 50%; opacity: 0; }
+.cursor-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--accent); }
+.cursor-ring {
+  width: 32px; height: 32px; margin: -16px 0 0 -16px; border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  display: grid; place-items: center; transition: width .35s var(--ease), height .35s var(--ease), margin .35s var(--ease), background .3s, border-color .3s;
+}
+.cursor-ring span { font: 600 10px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink); opacity: 0; transition: opacity .2s; }
+.cursor-ring.is-hover { width: 44px; height: 44px; margin: -22px 0 0 -22px; background: color-mix(in srgb, var(--accent) 14%, transparent); border-color: var(--accent); }
+.cursor-ring.has-label { width: 60px; height: 60px; margin: -30px 0 0 -30px; background: var(--accent); }
+.cursor-ring.has-label span { opacity: 1; }
+
+/* Cards sit on the particle field */
+.card { background: color-mix(in srgb, var(--bg) 78%, transparent); }
+[data-theme='light'] .card { background: color-mix(in srgb, #fff 82%, transparent); }

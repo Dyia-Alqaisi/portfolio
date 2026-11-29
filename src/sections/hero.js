@@ -2,68 +2,76 @@ import { hero } from '../content/hero.js';
 import { profile } from '../content/profile.js';
 import { t } from '../lib/i18n.js';
 import { icons } from '../lib/icons.js';
-import { createNetwork } from '../lib/network.js';
 import { gsap, reducedMotion } from '../lib/motion.js';
 import '../styles/hero.css';
 
-let net, rotateTimer;
+let rotateTimer;
 
 export default {
   id: 'top',
   render: () => `
-  <section class="hero" id="top">
-    <canvas class="hero__canvas" aria-hidden="true"></canvas>
+  <section class="hero" id="top" data-shape="core" data-shape-fade="1">
     <div class="hero__fade" aria-hidden="true"></div>
     <div class="wrap hero__inner">
-      <span class="eyebrow hero__in">${t(hero.eyebrow)}</span>
-      <h1 class="hero__name hero__in">${t(profile.name)}</h1>
+      <div class="hero__stage" data-stage aria-hidden="true"></div>
+      <div class="hero__top hero__in">
+        <span class="eyebrow">${t(hero.eyebrow)}</span>
+        <span class="hero__loc">${t(profile.location)} · <span class="hero__clock" dir="ltr"></span></span>
+      </div>
+      <h1 class="hero__name" data-split="chars" data-split-now>${t(profile.name)}</h1>
       <p class="hero__role hero__in"><span class="grad">${t(profile.role)}</span></p>
       <p class="hero__build hero__in">
         <span class="hero__build-pre">${t(hero.buildPrefix)}</span>
-        <span class="hero__rotator" aria-live="polite"><span>${t(hero.rotating[0])}</span></span>
+        <span class="hero__rotator"><span>${t(hero.rotating[0])}</span></span>
       </p>
       <p class="hero__lead hero__in">${t(hero.lead)}</p>
       <div class="hero__cta hero__in">
-        <a class="btn btn--primary" href="#work">${t(hero.cta.work)} ${icons.arrow}</a>
-        <a class="btn" href="./${profile.vcard}" download>${icons.contact} ${t(hero.cta.contact)}</a>
-        <a class="btn" href="./${profile.cv}" download>${icons.download} ${t(hero.cta.cv)}</a>
+        <a class="btn btn--primary" href="#work" data-magnetic>${t(hero.cta.work)} ${icons.arrow}</a>
+        <a class="btn" href="./${profile.vcard}" download data-magnetic>${icons.contact} ${t(hero.cta.contact)}</a>
+        <a class="btn" href="./${profile.cv}" download data-magnetic>${icons.download} ${t(hero.cta.cv)}</a>
       </div>
       <div class="hero__social hero__in">
-        <a class="icon-btn" href="${profile.links.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn">${icons.linkedin}</a>
-        <a class="icon-btn" href="${profile.links.github}" target="_blank" rel="noopener" aria-label="GitHub">${icons.github}</a>
-        <a class="icon-btn" href="${profile.links.youtube}" target="_blank" rel="noopener" aria-label="YouTube">${icons.youtube}</a>
-        <a class="icon-btn" href="mailto:${profile.links.email}" aria-label="Email">${icons.mail}</a>
+        <a class="icon-btn" href="${profile.links.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn" data-magnetic>${icons.linkedin}</a>
+        <a class="icon-btn" href="${profile.links.github}" target="_blank" rel="noopener" aria-label="GitHub" data-magnetic>${icons.github}</a>
+        <a class="icon-btn" href="mailto:${profile.links.email}" aria-label="Email" data-magnetic>${icons.mail}</a>
       </div>
       <dl class="hero__stats hero__in">
         ${hero.stats.map((s) => `<div class="hero__stat"><dt dir="ltr">${s.value}</dt><dd>${t(s.label)}</dd></div>`).join('')}
       </dl>
     </div>
+    <a class="hero__scroll hero__in" href="#about" aria-label="Scroll"><span></span></a>
   </section>`,
 
+  // Called when the preloader lifts.
+  intro() {
+    if (reducedMotion) return;
+    gsap.fromTo('.hero__in', { opacity: 0, y: 18 }, {
+      opacity: 1, y: 0, duration: 0.9, ease: 'expo.out', stagger: 0.06, delay: 0.25,
+    });
+  },
+
   init() {
-    net?.destroy();
     clearInterval(rotateTimer);
-    net = createNetwork(document.querySelector('.hero__canvas'), { reduced: reducedMotion });
+    const clock = document.querySelector('.hero__clock');
+    const tick = () => { clock.textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Amman' }).format(new Date()); };
+    tick();
 
-    const ins = document.querySelectorAll('.hero__in');
-    if (!reducedMotion) gsap.fromTo(ins, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', stagger: 0.08, delay: 0.1 });
-
-    // Rotating "I build ..." line.
+    if (reducedMotion) return;
     const box = document.querySelector('.hero__rotator');
     let i = 0;
     rotateTimer = setInterval(() => {
+      tick();
       i = (i + 1) % hero.rotating.length;
       const next = t(hero.rotating[i]);
-      if (reducedMotion) { box.firstElementChild.textContent = next; return; }
-      gsap.to(box.firstElementChild, {
-        y: -16, opacity: 0, duration: 0.35, ease: 'power2.in',
+      const span = box.firstElementChild;
+      if (reducedMotion) { span.textContent = next; return; }
+      gsap.to(span, {
+        yPercent: -100, opacity: 0, filter: 'blur(4px)', duration: 0.4, ease: 'power2.in',
         onComplete() {
-          box.firstElementChild.textContent = next;
-          gsap.fromTo(box.firstElementChild, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: 'power3.out' });
+          span.textContent = next;
+          gsap.fromTo(span, { yPercent: 100, opacity: 0, filter: 'blur(4px)' }, { yPercent: 0, opacity: 1, filter: 'blur(0px)', duration: 0.6, ease: 'expo.out' });
         },
       });
-    }, 2600);
+    }, 4000);
   },
-
-  recolor: () => net?.recolor(),
 };

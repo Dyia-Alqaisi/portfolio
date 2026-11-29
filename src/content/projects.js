@@ -4,7 +4,9 @@
 export const projects = {
   eyebrow: { en: '03 / Selected work', ar: '03 / أعمال مختارة' },
   title: { en: 'Selected work', ar: 'أعمال مختارة' },
-  intro: { en: 'AI systems I designed, trained and shipped — with the numbers they actually reached.', ar: 'أنظمة ذكاء اصطناعي صمّمتها ودرّبتها وأطلقتها — مع الأرقام التي حققتها فعلاً.' },
+  intro: { en: 'AI systems I designed, trained and evaluated — with the numbers they actually reached.', ar: 'أنظمة ذكاء اصطناعي صمّمتها ودرّبتها وقيّمتها — مع الأرقام التي حققتها فعلاً.' },
+  codeLabel: { en: 'Code', ar: 'الكود' },
+  replay: { en: 'Replay', ar: 'إعادة' },
   filters: [
     { id: 'all', label: { en: 'All', ar: 'الكل' } },
     { id: 'ml', label: { en: 'ML & Vision', ar: 'تعلّم الآلة والرؤية' } },
@@ -21,6 +23,13 @@ export const projects = {
       tags: ['Multimodal', 'Biosignals', 'Deep Learning', 'Local LLM', 'RAG', 'FastAPI', 'Unity VR'],
       category: ['ml', 'genai'],
       visual: 'signals',
+      // Featured pipeline (facts from the CV).
+      pipeline: [
+        { k: { en: 'Inputs', ar: 'المدخلات' }, v: { en: 'VR performance + ECG · EDA · EMG · respiration', ar: 'الأداء في VR + ‏ECG · EDA · EMG · التنفس' } },
+        { k: { en: 'Model', ar: 'النموذج' }, v: { en: 'Multimodal deep learning stress classifier', ar: 'مصنّف توتر بالتعلّم العميق متعدد الوسائط' } },
+        { k: { en: 'Reasoning', ar: 'الاستدلال' }, v: { en: 'Local LLM with retrieval (RAG)', ar: 'نموذج لغوي محلي مع الاسترجاع (RAG)' } },
+        { k: { en: 'Output', ar: 'المخرجات' }, v: { en: 'Arabic after-action report per trainee', ar: 'تقرير ما بعد التدريب بالعربية لكل متدرّب' } },
+      ],
       links: [{ label: 'GitHub', href: 'https://github.com/Dyia-Alqaisi/military-system' }],
     },
     {
