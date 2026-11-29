@@ -1,6 +1,10 @@
 import { profile, nav } from '../content/profile.js';
 import { t } from '../lib/i18n.js';
 import { icons } from '../lib/icons.js';
+import { getTheme, toggleTheme } from '../lib/theme.js';
+
+const themeIcon = () => (getTheme() === 'dark' ? icons.sun : icons.moon);
+const themeLabel = () => (getTheme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
 
 export function renderNav(present) {
   const items = nav.filter((n) => present.includes(n.id));
@@ -11,6 +15,7 @@ export function renderNav(present) {
       ${items.map((n) => `<li><a href="#${n.id}" data-spy="${n.id}">${t(n.label)}</a></li>`).join('')}
     </ul>
     <div class="nav__tools" id="nav-tools">
+      <button class="icon-btn" id="theme-toggle" aria-label="${themeLabel()}" title="${themeLabel()}">${themeIcon()}</button>
       <button class="icon-btn nav__menu" id="nav-menu" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">${icons.menu}</button>
     </div>
   </div>`;
@@ -21,6 +26,14 @@ export function initNav() {
   const onScroll = () => el.classList.toggle('is-scrolled', window.scrollY > 10);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
+
+  const tb = document.getElementById('theme-toggle');
+  tb.addEventListener('click', () => {
+    toggleTheme();
+    tb.innerHTML = themeIcon();
+    tb.setAttribute('aria-label', themeLabel());
+    tb.title = themeLabel();
+  });
 
   const btn = document.getElementById('nav-menu');
   const close = () => { el.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); btn.innerHTML = icons.menu; };

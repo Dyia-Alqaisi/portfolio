@@ -7,6 +7,7 @@ import { t } from './lib/i18n.js';
 import { sections } from './sections/index.js';
 import { renderNav, initNav } from './sections/nav.js';
 import { initMotion } from './lib/motion.js';
+import { onThemeChange } from './lib/theme.js';
 
 export function render() {
   const main = document.getElementById('main');
@@ -20,3 +21,4 @@ export function render() {
 
 render();
 initMotion();
+onThemeChange(() => sections.forEach((s) => s.recolor?.()));
