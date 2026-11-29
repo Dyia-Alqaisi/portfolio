@@ -3,5 +3,6 @@
 import hero from './hero.js';
 import about from './about.js';
 import experience from './experience.js';
+import projects from './projects.js';
 
-export const sections = [hero, about, experience];
+export const sections = [hero, about, experience, projects];
