@@ -96,6 +96,6 @@ export const projects = {
   ],
   more: {
     label: { en: 'Also built', ar: 'أعمال أخرى' },
-    items: ['MediBridge pharmacy system', 'ML intrusion detection', 'UC-Tech website', 'Kunooz Al-Sharq 3D site'],
+    items: ['MediBridge pharmacy system', 'ML intrusion detection', 'UC-Tech cloud website'],
   },
 };

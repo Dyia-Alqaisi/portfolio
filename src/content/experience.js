@@ -2,7 +2,7 @@
 export const experience = {
   eyebrow: { en: '02 / Experience', ar: '02 / الخبرات' },
   title: { en: 'Experience', ar: 'الخبرات' },
-  intro: { en: 'Engineering, cloud and creative roles — often at the same time.', ar: 'أدوار في الهندسة والسحابة والإبداع — غالباً في الوقت نفسه.' },
+  intro: { en: 'AI engineering and cloud architecture, in parallel.', ar: 'هندسة الذكاء الاصطناعي ومعمارية السحابة، جنباً إلى جنب.' },
   items: [
     {
       company: 'TJDEED Technology',
@@ -18,13 +18,6 @@ export const experience = {
       text: { en: 'Design server architectures and pricing, handle client meetings and follow-up. Built the company website, uc-tech.cloud.', ar: 'تصميم معماريات الخوادم وتسعيرها، وإدارة اجتماعات العملاء ومتابعتهم. بنيت موقع الشركة uc-tech.cloud.' },
       tags: ['Cloud Architecture', 'Huawei Cloud', 'Pricing', 'Web'],
       link: 'https://uc-tech.cloud',
-    },
-    {
-      company: 'Sport Island',
-      role: { en: 'Social Media Marketing Specialist — Freelance', ar: 'التسويق عبر وسائل التواصل — عمل حر' },
-      date: { en: 'Oct 2026 — Present', ar: 'تشرين الأول 2026 — الآن' },
-      text: { en: 'Create social media content and run Meta ad campaigns for a sports retail store, using AI-assisted video and design workflows.', ar: 'إنتاج محتوى لوسائل التواصل وإدارة حملات Meta الإعلانية لمتجر رياضي، باستخدام سير عمل فيديو وتصميم مدعوم بالذكاء الاصطناعي.' },
-      tags: ['Meta Ads', 'Content', 'Remotion', 'Video'],
     },
     {
       company: 'AugentisAI',
