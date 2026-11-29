@@ -12,7 +12,7 @@ const card = (p) => `
       <span class="proj__kicker">${t(p.kicker)}</span>
       <h3>${p.name}</h3>
       <p class="proj__text">${t(p.text)}</p>
-      ${p.metric ? `<div class="proj__metric"><strong>${p.metric.value}</strong><span>${t(p.metric.label)}</span></div>` : ''}
+      ${p.metric ? `<div class="proj__metric"><strong dir="ltr">${p.metric.value}</strong><span>${t(p.metric.label)}</span></div>` : ''}
       <div class="proj__tags">${p.tags.map((g) => `<span class="chip">${g}</span>`).join('')}</div>
       ${p.links.length ? `<div class="proj__links">${p.links.map((l) => `<a href="${l.href}" target="_blank" rel="noopener">${l.label} ${icons.arrowUpRight}</a>`).join('')}</div>` : ''}
     </div>
