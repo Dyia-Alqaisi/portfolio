@@ -17,7 +17,7 @@ export default {
       </div>
       <ol class="xp">
         ${experience.items.map((x) => `
-        <li class="xp__row" data-pen>
+        <li class="xp__row" data-reveal>
           <span class="xp__mark" data-rail aria-hidden="true"></span>
           <div class="xp__when"><span class="xp__date">${t(x.date)}</span></div>
           <div class="xp__body">
@@ -33,4 +33,9 @@ export default {
       </ol>
     </div>
   </section>`,
+
+  init() {
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.querySelector('.xp__mark')?.classList.add('is-on')), { rootMargin: '0px 0px -35% 0px' });
+    document.querySelectorAll('.xp__row').forEach((r) => io.observe(r));
+  },
 };

@@ -1,62 +1,37 @@
-.hero { position: relative; min-height: 100svh; display: flex; align-items: center; padding: 104px 0 64px; }
-.hero__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
-.hero__copy { display: grid; gap: 22px; justify-items: start; }
+.hero { position: relative; min-height: 100svh; display: flex; align-items: center; padding: 96px 0 56px; }
+.hero__grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(16px, 3vw, 48px); align-items: center; }
+.hero__copy { display: grid; gap: 22px; justify-items: start; position: relative; z-index: 2; }
 .hero__top { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 .hero__loc { font: 500 12px/1 var(--font-mono); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
-.hero__name {
-  font-size: clamp(54px, 8.6vw, 132px); font-weight: 600;
-  letter-spacing: -0.05em; line-height: .9; margin-inline-start: -0.04em;
-}
-.hero__name .split-line { padding-bottom: .06em; }
-.hero__role { font: 500 clamp(19px, 2.1vw, 26px)/1.25 var(--font-display); color: var(--accent); }
-.hero__lead { max-width: 520px; color: var(--text); font-size: clamp(17px, 1.45vw, 20px); line-height: 1.55; }
+.hero__name { font-size: clamp(54px, 8vw, 124px); font-weight: 600; letter-spacing: -0.05em; line-height: .92; margin-inline-start: -0.04em; }
+.hero__role { font: 500 clamp(19px, 2vw, 25px)/1.25 var(--font-display); background: linear-gradient(100deg, var(--c-input), var(--c-think) 45%, var(--c-out)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero__lead { max-width: 500px; color: var(--text); font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; }
 .hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 4px; }
 .hero__link { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; color: var(--muted); border-bottom: 1px solid var(--line-strong); padding-bottom: 2px; transition: color .2s, border-color .2s; }
 .hero__link:hover { color: var(--accent); border-color: var(--accent); }
 .hero__link svg { width: 15px; height: 15px; }
-.hero__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 18px; padding-top: 20px; border-top: 1px solid var(--line); width: 100%; }
+.hero__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 16px; padding-top: 20px; border-top: 1px solid var(--line); width: 100%; }
 .hero__status { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
-.hero__status i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
+.hero__status i { width: 8px; height: 8px; border-radius: 50%; background: var(--c-out); box-shadow: 0 0 0 4px var(--halo); }
 .hero__social { display: flex; gap: 8px; }
 
-/* The working drawing */
-.hero__drawing { position: relative; width: 100%; aspect-ratio: 600 / 560; }
-.dw { width: 100%; height: 100%; overflow: visible; }
-.dw * { vector-effect: non-scaling-stroke; }
-.dw-face { fill: var(--bg); stroke: var(--stroke-1); stroke-width: 1.25; }
-.dw-slab { fill: var(--bg-2); stroke: var(--stroke-2); stroke-width: 1; }
-.dw-edge, .dw-leader { stroke: var(--stroke-2); stroke-width: 1; fill: none; }
-.dw-detail rect, .dw-detail path { fill: none; stroke: var(--stroke-2); stroke-width: 1; }
-.dw-led { fill: var(--route); stroke: none; }
-.dw-path { fill: none; stroke: var(--route); stroke-width: 1.5; }
-.dw-node { fill: var(--bg); stroke: var(--route); stroke-width: 1.5; }
-.dw-pulse { fill: var(--route); opacity: 0; }
-.dw.is-drawn .dw-pulse { opacity: 1; }
-.dw-annot text, .dw-title text { font: 500 11px var(--font-mono); letter-spacing: .12em; fill: var(--muted); }
-.dw-labels text { font: 500 13px var(--font-mono); letter-spacing: .08em; fill: var(--text); }
-[dir='rtl'] .dw-labels text, [dir='rtl'] .dw-annot text { font-family: var(--font-body); letter-spacing: 0; font-weight: 600; }
-.dw-labels .dw-n { fill: var(--accent); }
-.dw-dim, .dw-cross { stroke: var(--stroke-2); stroke-width: 1; fill: none; }
-.dw-title rect, .dw-title path { fill: none; stroke: var(--stroke-2); stroke-width: 1; }
-.dw-anchor { position: absolute; left: var(--ax); top: var(--ay); width: 1px; height: 1px; pointer-events: none; }
-[dir='rtl'] .dw { transform: scaleX(-1); }
-[dir='rtl'] .dw text { transform: scaleX(-1); transform-box: fill-box; transform-origin: center; }
-[dir='rtl'] .dw-anchor { left: calc(100% - var(--ax)); }
+/* The thinking cloud */
+.hero__cloud { position: relative; margin: 0; aspect-ratio: 1.2; width: 112%; margin-inline-start: -6%; }
+.hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero__legend { position: absolute; left: 50%; transform: translateX(-50%); bottom: 2%; display: flex; gap: 16px; font: 500 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.hero__legend span { display: inline-flex; align-items: center; gap: 6px; }
+.hero__legend i { width: 7px; height: 7px; border-radius: 50%; }
+.k-in { background: var(--c-input); } .k-think { background: var(--c-think); } .k-out { background: var(--c-out); }
+[dir='rtl'] .hero__legend { font-family: var(--font-body); letter-spacing: 0; }
 
-/* Hidden until the intro runs (JS + motion only). */
-.js-motion .hero__in { opacity: 0; }
-.js-motion [data-split] { opacity: 0; }
-.js-motion .dw [data-plane], .js-motion .dw text { opacity: 0; }
-.js-motion .dw.is-drawn [data-plane], .js-motion .dw.is-drawn text { opacity: 1; }
+.js-motion .hero__in, .js-motion .hero__name { opacity: 0; }
 
 @media (max-width: 960px) {
-  .hero { min-height: auto; padding-top: 96px; }
+  .hero { min-height: auto; padding-top: 92px; }
   .hero__grid { grid-template-columns: 1fr; }
-  .hero__drawing { max-width: 520px; width: 100%; margin-inline: auto; }
-}
-@media (max-width: 760px) {
-  .hero__drawing { max-width: 320px; }
+  .hero__cloud { width: 100%; margin: 0; aspect-ratio: 1.3; max-height: 340px; }
 }
 @media (max-width: 520px) {
   .hero__cta .btn { flex: 1 1 100%; justify-content: center; }
+
 }

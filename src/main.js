@@ -10,8 +10,7 @@ import { sections } from './sections/index.js';
 import { renderNav, initNav } from './sections/nav.js';
 import { initMotion, refreshReveals, getLenis } from './lib/motion.js';
 import { onThemeChange } from './lib/theme.js';
-import { initDrawline, rebuildDrawline } from './lib/drawline.js';
-import './styles/drawline.css';
+import { createSky } from './gl/sky.js';
 import { initCursor } from './lib/cursor.js';
 import { runPreloader } from './lib/preloader.js';
 
@@ -30,7 +29,6 @@ function render() {
 
 function afterRender() {
   refreshReveals();
-  initDrawline();
 }
 
 function switchLang(lang) {
@@ -46,6 +44,8 @@ setLang(getLang());
 render();
 initMotion();
 initCursor();
+const sky = createSky(document.getElementById('gl'));
+if (sky) onThemeChange(() => sky.recolor());
 
 getLenis()?.stop();
 runPreloader({

@@ -5,10 +5,9 @@ export const hero = {
     en: 'I build and deploy AI applications, and help businesses design and price cloud solutions.',
     ar: 'أبني تطبيقات الذكاء الاصطناعي وأنشرها، وأساعد الشركات في تصميم الحلول السحابية وتسعيرها.',
   },
-  drawing: {
-    aria: { en: 'Drawing: requirements, architecture and deployment connected by one line', ar: 'رسم: المتطلبات والمعمارية والنشر يصل بينها خط واحد' },
-    title: { en: 'SYSTEM PATH · 3 STAGES', ar: 'مسار النظام · 3 مراحل' },
-    stages: [{ en: 'REQUIREMENTS', ar: 'المتطلبات' }, { en: 'ARCHITECTURE', ar: 'المعمارية' }, { en: 'DEPLOYMENT', ar: 'النشر' }],
+  cloud: {
+    aria: { en: 'A cloud that thinks: data arrives, a neural network interprets it, cloud services deliver the result', ar: 'سحابة تفكّر: تصل البيانات، تفسّرها شبكة عصبية، وتسلّم الخدمات السحابية النتيجة' },
+    legend: [{ en: 'Data in', ar: 'بيانات' }, { en: 'AI', ar: 'ذكاء' }, { en: 'Cloud out', ar: 'سحابة' }],
   },
   status: { en: 'Open to AI engineering and cloud solution roles', ar: 'متاح لوظائف هندسة الذكاء الاصطناعي والحلول السحابية' },
   cta: {

@@ -4,6 +4,10 @@ import { icons } from '../lib/icons.js';
 import { visual } from '../lib/visuals.js';
 import { gsap, ScrollTrigger, reducedMotion } from '../lib/motion.js';
 import '../styles/projects.css';
+import '../styles/story.css';
+import { storyMarkup, mountStory } from '../lib/storyboard.js';
+import { muayin as muStory } from '../explainers/muayin.js';
+import { agentic as agStory } from '../explainers/agentic.js';
 
 const L = projects.labels;
 const playIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
@@ -32,6 +36,7 @@ const muayin = (c) => {
       <h3 class="case__name" data-split>${c.name}</h3>
       <p class="case__title" data-reveal>${t(c.title)}</p>
     </header>
+    <div class="case__story">${storyMarkup(muStory)}</div>
     <div class="case__media">
       <div class="case__main">
       <a class="shot shot--main" href="${demo.href}" target="_blank" rel="noopener" data-cursor="${t(projects.demoLabel)}" data-frame>
@@ -99,6 +104,20 @@ const rukon = (c) => `
     </div>
   </article>`;
 
+const agenticCase = () => {
+  const p = projects.more[0];
+  return `
+  <article class="case case--agentic" id="case-agentic">
+    <header class="case__head" data-stagger>
+      <span class="proj__kicker" data-reveal>${t(p.kicker)}</span>
+      <h3 class="case__name" data-split>${p.name}</h3>
+      <p class="case__title" data-reveal>${t(p.text)}</p>
+    </header>
+    <div class="case__story">${storyMarkup(agStory)}</div>
+    <p class="stack" data-reveal>${p.tags.map((x) => `<span>${x}</span>`).join('')}</p>
+  </article>`;
+};
+
 // One inference passes through the pipeline: the dot travels and each stage lights in turn.
 let pipeTl;
 function playPipeline(pipe) {
@@ -143,10 +162,13 @@ export default {
       </div>
       ${muayin(projects.cases[0])}
       ${rukon(projects.cases[1])}
+      ${agenticCase()}
     </div>
   </section>`,
 
   init() {
+    mountStory(muStory);
+    mountStory(agStory);
     // Screenshot lightbox (native <dialog>, Esc closes).
     let dlg = document.getElementById('zoom');
     if (!dlg) {
@@ -195,7 +217,7 @@ export const moreWork = {
         <span class="eyebrow" data-reveal>${t(projects.moreEyebrow)}</span>
         <h2 data-split>${t(projects.moreTitle)}</h2>
       </div>
-      <div class="proj-grid" data-stagger>${projects.more.map(card).join('')}</div>
+      <div class="proj-grid" data-stagger>${projects.more.slice(1).map(card).join('')}</div>
       <details class="archive" data-reveal>
         <summary class="label">${t(projects.archiveTitle)} (${projects.archive.length})</summary>
         <ul>${projects.archive.map((a) => `<li>${a.href ? `<a href="${a.href}" target="_blank" rel="noopener">${t(a.name)} ${icons.arrowUpRight}</a>` : t(a.name)}</li>`).join('')}</ul>

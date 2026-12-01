@@ -38,3 +38,8 @@
 /* Cards sit on the particle field */
 .card { background: color-mix(in srgb, var(--bg) 78%, transparent); }
 [data-theme='light'] .card { background: color-mix(in srgb, #fff 82%, transparent); }
+
+/* Old per-section WebGL stages are not used in this direction. */
+.stage { display: none; }
+.stage-row { grid-template-columns: 1fr; }
+.case__story { margin-top: clamp(24px, 4vw, 40px); }

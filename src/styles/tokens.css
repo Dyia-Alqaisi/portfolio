@@ -1,59 +1,77 @@
-/* Design tokens — "The Working Drawing".
-   Dark = graphite workspace, light = drafting paper. Change colors/fonts here and the whole site follows. */
+/* Design tokens — "ضياء · Light in the Cloud".
+   Dark = night sky, glowing intelligence. Light = daylight sky, white cloud, cobalt signals.
+   Colour meaning (also used in the project explainers):
+   --c-input = data coming in · --c-think = model processing · --c-out = output · --c-human = human decision */
 :root {
   --font-display: 'Space Grotesk', system-ui, sans-serif;
   --font-body: 'IBM Plex Sans', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
-  --radius: 6px;
-  --radius-sm: 4px;
+  --radius: 14px;
+  --radius-sm: 8px;
   --max: 1240px;
   --gutter: clamp(16px, 4vw, 48px);
-  --rail: clamp(28px, 4vw, 56px);      /* width of the drawing-line gutter */
+  --rail: clamp(28px, 4vw, 56px);
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
 
-/* Dark (default): graphite workspace */
 :root,
 [data-theme='dark'] {
-  --bg: #111719;
-  --bg-2: #151d20;
-  --surface: rgba(241, 240, 232, 0.03);
-  --surface-2: rgba(145, 229, 192, 0.08);
-  --line: #2a3a3d;
-  --line-strong: #3d5357;
-  --text: #f1f0e8;
-  --muted: #a5b3b4;
-  --accent: #91e5c0;
-  --accent-2: #6fd3c4;
-  --accent-ink: #0d1a16;
-  --glow: rgba(145, 229, 192, 0.35);
-  --ink: #f1f0e8;            /* drawing strokes */
-  --stroke-1: #cfd6cf;       /* primary drawing strokes */
-  --stroke-2: #5f7476;       /* secondary drawing strokes */
-  --route: #91e5c0;          /* the page line */
-  --halo: color-mix(in srgb, #91e5c0 18%, transparent);
+  --bg: #0b1020;
+  --bg-2: #121935;
+  --surface: rgba(148, 170, 255, 0.05);
+  --surface-2: rgba(148, 170, 255, 0.09);
+  --panel: rgba(16, 22, 46, 0.72);
+  --line: rgba(160, 180, 255, 0.14);
+  --line-strong: rgba(160, 180, 255, 0.28);
+  --text: #eef1fb;
+  --muted: #a3acc8;
+  --accent: #7de3d4;
+  --accent-2: #8fb4ff;
+  --accent-ink: #06121a;
+  --glow: rgba(125, 227, 212, 0.35);
+  --c-input: #6aa8ff;
+  --c-think: #a395ff;
+  --c-out: #7de3d4;
+  --c-human: #f5b84a;
+  --ink: #eef1fb;
+  --stroke-1: #c9d3f2;
+  --stroke-2: #56628c;
+  --route: #7de3d4;
+  --halo: rgba(125, 227, 212, 0.18);
+  --shadow: 0 30px 60px -30px rgba(0, 0, 0, .6);
+  --panel-top: #1d2648;
+  --panel-bot: #141b36;
+  --edge: rgba(170, 190, 255, .12);
   color-scheme: dark;
 }
 
-/* Light: drafting paper */
 [data-theme='light'] {
-  --bg: #f5f3ea;
-  --bg-2: #efece0;
-  --surface: rgba(23, 38, 39, 0.025);
-  --surface-2: rgba(23, 107, 87, 0.08);
-  --line: #d3d9cc;
-  --line-strong: #a9b6a6;
-  --text: #172627;
-  --muted: #526563;
-  --accent: #176b57;
-  --accent-2: #1f7f6a;
-  --accent-ink: #f5f3ea;
-  --glow: rgba(23, 107, 87, 0.25);
-  --ink: #172627;
-  --stroke-1: #354944;
-  --stroke-2: #71827a;
-  --route: #176b57;
+  --bg: #f3f5f9;
+  --bg-2: #ffffff;
+  --surface: rgba(20, 26, 43, 0.03);
+  --surface-2: rgba(42, 79, 214, 0.07);
+  --panel: rgba(255, 255, 255, 0.78);
+  --line: rgba(20, 26, 43, 0.1);
+  --line-strong: rgba(20, 26, 43, 0.22);
+  --text: #141a2b;
+  --muted: #545d75;
+  --accent: #0f8f7e;
+  --accent-2: #2a4fd6;
+  --accent-ink: #ffffff;
+  --glow: rgba(42, 79, 214, 0.22);
+  --c-input: #2a5bd7;
+  --c-think: #5b3fd0;
+  --c-out: #0f8f7e;
+  --c-human: #b7791f;
+  --ink: #141a2b;
+  --stroke-1: #2b3550;
+  --stroke-2: #8892ad;
+  --route: #2a4fd6;
   --halo: transparent;
+  --shadow: 0 24px 50px -28px rgba(20, 26, 43, .35);
+  --panel-top: #ffffff;
+  --panel-bot: #eef1f7;
+  --edge: rgba(20, 26, 43, .12);
   color-scheme: light;
 }

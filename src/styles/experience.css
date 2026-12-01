@@ -33,10 +33,7 @@
   .xp__body { margin-top: 6px; }
 }
 
-/* Rows appear when the pen reaches their marker (reached rows stay visible). */
-.js-motion:not(.pen-static) .xp__row .xp__when, .js-motion:not(.pen-static) .xp__row .xp__body > * { opacity: 0; transform: translateY(8px); transition: opacity .32s ease-out, transform .32s ease-out; }
-.js-motion .xp__row.is-reached .xp__when, .js-motion .xp__row.is-reached .xp__body > * { opacity: 1; transform: none; }
-.js-motion .xp__row.is-reached .xp__body > :nth-child(2) { transition-delay: 40ms; }
-.js-motion .xp__row.is-reached .xp__body > :nth-child(3) { transition-delay: 60ms; }
-.js-motion .xp__row.is-reached .xp__body > :nth-child(4) { transition-delay: 70ms; }
-.js-motion .xp__row.is-reached .xp__case { transition-delay: 80ms; }
+/* Luminous spine: markers light up as each role scrolls into view. */
+.xp { position: relative; padding-inline-start: var(--rail); }
+.xp::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: calc(var(--rail) / 2); width: 1px; background: linear-gradient(var(--c-input), var(--c-think) 50%, var(--c-out)); opacity: .55; }
+.xp__mark { inset-inline-start: calc(var(--rail) / -2 - 6.5px); }
