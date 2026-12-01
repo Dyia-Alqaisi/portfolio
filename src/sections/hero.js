@@ -93,10 +93,12 @@ export default {
   intro() {
     const svg = document.querySelector('.dw');
     if (!svg) return;
-    if (reducedMotion) { svg.classList.add('is-drawn'); return; }
+    const ready = () => document.documentElement.classList.add('pen-ready');
+    if (reducedMotion) { svg.classList.add('is-drawn'); ready(); return; }
     const strokes = svg.querySelectorAll('.dw-face, .dw-slab, .dw-edge, .dw-detail rect, .dw-detail path, .dw-dim, .dw-cross, .dw-title rect, .dw-title path, .dw-path, .dw-leader');
     strokes.forEach((p) => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
     const tl = gsap.timeline({ delay: 0.2, onComplete: () => { svg.classList.add('is-drawn'); startPulse(svg); } });
+    tl.call(ready, null, 2.1);   // the page line takes over as the hero line reaches its end
     tl.fromTo('.hero__in', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.06 }, 0)
       .to(svg.querySelectorAll('.dw-dim, .dw-cross'), { strokeDashoffset: 0, duration: 0.7, ease: 'power2.inOut' }, 0.1)
       .fromTo(svg.querySelectorAll('[data-plane]'), { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', stagger: 0.14 }, 0.2)
@@ -119,6 +121,7 @@ export default {
     // After a language switch the intro does not replay: show the finished drawing.
     if (document.documentElement.classList.contains('pre-done')) {
       document.querySelector('.dw')?.classList.add('is-drawn');
+      document.documentElement.classList.add('pen-ready');
       startPulse(document.querySelector('.dw'));
     }
 

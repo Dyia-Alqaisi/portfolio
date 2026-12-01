@@ -14,3 +14,5 @@ html { overflow-anchor: none; }   /* the moving pen must never be used as a scro
 
 /* Every section reserves the rail gutter on its start side, so the line never crosses text. */
 .section > .wrap { padding-inline-start: calc(var(--gutter) + var(--rail)); }
+.drawline { transition: opacity .6s ease; }
+.js-motion:not(.pen-ready) .drawline { opacity: 0; }
