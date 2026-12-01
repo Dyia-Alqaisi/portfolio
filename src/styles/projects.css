@@ -137,7 +137,7 @@ button.shot:hover { border-color: var(--accent); }
 .limits li::before { content: ''; position: absolute; inset-inline-start: 0; top: .65em; width: 8px; height: 1px; background: var(--accent); }
 .case__block .case__stack-label { margin: 24px 0 14px; }
 .stack { display: flex; flex-wrap: wrap; gap: 6px; }
-.stack span { font: 500 12.5px/1 var(--font-mono); padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+.stack { gap: 6px 12px; font: 500 12.5px/1.6 var(--font-mono); color: var(--muted); }
 
 .case--rukon .case__split { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
 .case--rukon .case__body { display: grid; gap: 18px; }
@@ -173,3 +173,13 @@ button.shot:hover { border-color: var(--accent); }
 .archive summary::after { content: '+'; color: var(--accent); }
 .archive[open] summary::after { content: '−'; }
 .archive ul { margin-top: 14px; }
+
+/* ── Working Drawing: Mu'ayin evidence annotation ── */
+.shot--main { overflow: visible; }
+.shot__note { position: absolute; inset: 30px 0 0 0; pointer-events: none; }
+.shot__note svg { width: 100%; height: 100%; overflow: visible; }
+.shot__note path { fill: none; stroke: #f5c451; stroke-width: 1.5; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }
+.shot__note circle { fill: none; stroke: #f5c451; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.shot__caption { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 13px; color: var(--muted); }
+.shot__caption b { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #f5c451; color: #1b1606; font: 600 11px/1 var(--font-mono); }
+.case__media { align-items: start; }

@@ -1,6 +1,6 @@
 // Skills (each group points to where it was used) and credentials.
 export const skills = {
-  eyebrow: { en: '06 / Skills', ar: '06 / المهارات' },
+  eyebrow: { en: '05 / Skills', ar: '05 / المهارات' },
   title: { en: 'Skills & credentials', ar: 'المهارات والشهادات' },
   usedIn: { en: 'Used in', ar: 'استُخدمت في' },
   groups: [

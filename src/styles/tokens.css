@@ -1,48 +1,59 @@
-/* Design tokens. Change colors/fonts here and the whole site follows. */
+/* Design tokens — "The Working Drawing".
+   Dark = graphite workspace, light = drafting paper. Change colors/fonts here and the whole site follows. */
 :root {
   --font-display: 'Space Grotesk', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
-  --radius: 12px;
-  --radius-sm: 8px;
-  --max: 1180px;
-  --gutter: clamp(16px, 4vw, 40px);
+  --radius: 6px;
+  --radius-sm: 4px;
+  --max: 1240px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --rail: clamp(28px, 4vw, 56px);      /* width of the drawing-line gutter */
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
 
-/* Dark (default) */
+/* Dark (default): graphite workspace */
 :root,
 [data-theme='dark'] {
-  --bg: #05070d;
-  --bg-2: #0a0f1a;
-  --surface: rgba(148, 197, 255, 0.04);
-  --surface-2: rgba(148, 197, 255, 0.08);
-  --line: rgba(148, 197, 255, 0.12);
-  --text: #e8eef8;
-  --muted: #8a98ad;
-  --accent: #22d3ee;
-  --accent-2: #3b82f6;
-  --accent-ink: #001018;
-  --glow: rgba(34, 211, 238, 0.35);
-  --particle: 34, 211, 238;
+  --bg: #111719;
+  --bg-2: #151d20;
+  --surface: rgba(241, 240, 232, 0.03);
+  --surface-2: rgba(145, 229, 192, 0.08);
+  --line: #2a3a3d;
+  --line-strong: #3d5357;
+  --text: #f1f0e8;
+  --muted: #a5b3b4;
+  --accent: #91e5c0;
+  --accent-2: #6fd3c4;
+  --accent-ink: #0d1a16;
+  --glow: rgba(145, 229, 192, 0.35);
+  --ink: #f1f0e8;            /* drawing strokes */
+  --stroke-1: #cfd6cf;       /* primary drawing strokes */
+  --stroke-2: #5f7476;       /* secondary drawing strokes */
+  --route: #91e5c0;          /* the page line */
+  --halo: color-mix(in srgb, #91e5c0 18%, transparent);
   color-scheme: dark;
 }
 
-/* Light */
+/* Light: drafting paper */
 [data-theme='light'] {
-  --bg: #f5f8fc;
-  --bg-2: #ffffff;
-  --surface: rgba(255, 255, 255, 0.75);
-  --surface-2: rgba(8, 145, 178, 0.08);
-  --line: rgba(15, 40, 80, 0.1);
-  --text: #0b1424;
-  --muted: #53627a;
-  --accent: #0e7490;
-  --accent-2: #2563eb;
-  --accent-ink: #ffffff;
-  --glow: rgba(8, 145, 178, 0.3);
-  --particle: 8, 145, 178;
+  --bg: #f5f3ea;
+  --bg-2: #efece0;
+  --surface: rgba(23, 38, 39, 0.025);
+  --surface-2: rgba(23, 107, 87, 0.08);
+  --line: #d3d9cc;
+  --line-strong: #a9b6a6;
+  --text: #172627;
+  --muted: #526563;
+  --accent: #176b57;
+  --accent-2: #1f7f6a;
+  --accent-ink: #f5f3ea;
+  --glow: rgba(23, 107, 87, 0.25);
+  --ink: #172627;
+  --stroke-1: #354944;
+  --stroke-2: #71827a;
+  --route: #176b57;
+  --halo: transparent;
   color-scheme: light;
 }
-[data-theme='light'] .card { box-shadow: 0 1px 2px rgba(15, 40, 80, .04), 0 12px 32px -18px rgba(15, 40, 80, .18); }

@@ -1,13 +1,14 @@
 // Work. `cases` = full case studies (top of the page). `more` = three supporting projects.
 // `archive` = compact list. Results always say how they were measured.
 export const projects = {
-  eyebrow: { en: '01 / Selected work', ar: '01 / أعمال مختارة' },
+  eyebrow: { en: '02 / Selected work', ar: '02 / أعمال مختارة' },
   title: { en: 'Selected work', ar: 'أعمال مختارة' },
   intro: { en: 'Two systems end to end — what they do, how they were evaluated, and where they fall short.', ar: 'نظامان من البداية إلى النهاية — ماذا يفعلان، وكيف قُيّما، وأين حدودهما.' },
   codeLabel: { en: 'Code', ar: 'الكود' },
   demoLabel: { en: 'Demo', ar: 'تجربة' },
   replay: { en: 'Replay', ar: 'إعادة' },
   enlarge: { en: 'Enlarge screenshot', ar: 'تكبير الصورة' },
+  annotation: { en: 'Damage 1 outlined on the car is line 1 of the estimate (real app screen, demo prices).', ar: 'الضرر 1 المحدد على السيارة هو البند 1 في التقدير (شاشة حقيقية من التطبيق، أسعار تجريبية).' },
   close: { en: 'Close', ar: 'إغلاق' },
   labels: {
     flow: { en: 'How it works', ar: 'كيف يعمل' },
@@ -30,8 +31,8 @@ export const projects = {
         ar: 'يصوّر العميل الضرر؛ تحدد ثلاثة نماذج رؤية الضرر والقطعة المتضررة؛ ثم تحوّل قواعد مكتوبة ذلك إلى قرار إصلاح أو استبدال ونطاق كلفة بالدينار الأردني؛ ويراجع موظف شركة التأمين الأدلة ويتخذ القرار. بُني من البداية إلى النهاية — النماذج والواجهة البرمجية والتطبيق والنشر — بالعربية والإنجليزية.',
       },
       images: [
-        { src: 'projects/muayin/landing_en.jpg', srcAr: 'projects/muayin/landing_ar.jpg', alt: { en: 'Mu’ayin landing page with a 3D point-cloud car and one outlined damage', ar: 'الصفحة الرئيسية لمُعاين مع سيارة ثلاثية الأبعاد وضرر محدد' } },
         { src: 'projects/muayin/estimate_story_en.jpg', alt: { en: 'Estimate view: damage number 1 on the car is line 1 of the estimate', ar: 'عرض التقدير: الضرر رقم 1 على السيارة هو البند 1 في التقدير' } },
+        { src: 'projects/muayin/landing_en.jpg', srcAr: 'projects/muayin/landing_ar.jpg', alt: { en: 'Mu’ayin landing page with a 3D point-cloud car and one outlined damage', ar: 'الصفحة الرئيسية لمُعاين مع سيارة ثلاثية الأبعاد وضرر محدد' } },
       ],
       actions: [
         { kind: 'video', label: { en: 'Watch the 2-minute demo', ar: 'شاهد العرض (دقيقتان)' }, href: 'https://drive.google.com/file/d/11qF4tMD89bKdGFq8MVzGbBJ_Kf12uDvx/view?usp=sharing' },

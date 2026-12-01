@@ -8,9 +8,10 @@ import { profile, ui } from './content/profile.js';
 import { t, getLang, setLang } from './lib/i18n.js';
 import { sections } from './sections/index.js';
 import { renderNav, initNav } from './sections/nav.js';
-import { initMotion, refreshReveals, bindShapes, onVelocity, getLenis } from './lib/motion.js';
+import { initMotion, refreshReveals, getLenis } from './lib/motion.js';
 import { onThemeChange } from './lib/theme.js';
-import { initGL, morphTo, scrubMorph, hideShape, recolor, onScrollVelocity } from './gl/scene.js';
+import { initDrawline, rebuildDrawline } from './lib/drawline.js';
+import './styles/drawline.css';
 import { initCursor } from './lib/cursor.js';
 import { runPreloader } from './lib/preloader.js';
 
@@ -29,7 +30,7 @@ function render() {
 
 function afterRender() {
   refreshReveals();
-  bindShapes(morphTo, scrubMorph, hideShape);
+  initDrawline();
 }
 
 function switchLang(lang) {
@@ -44,11 +45,7 @@ function switchLang(lang) {
 setLang(getLang());
 render();
 initMotion();
-const hasGL = initGL();
-if (!hasGL) document.documentElement.classList.add('no-gl');
 initCursor();
-onVelocity(onScrollVelocity);
-onThemeChange(recolor);
 
 getLenis()?.stop();
 runPreloader({

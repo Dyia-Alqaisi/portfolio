@@ -18,8 +18,8 @@ export const profile = {
 
 // Order here = order in the menu. Only sections that exist on the page are shown.
 export const nav = [
-  { id: 'work', label: { en: 'Work', ar: 'الأعمال' } },
   { id: 'experience', label: { en: 'Experience', ar: 'الخبرات' } },
+  { id: 'work', label: { en: 'Work', ar: 'الأعمال' } },
   { id: 'cloud', label: { en: 'Cloud', ar: 'السحابة' } },
   { id: 'skills', label: { en: 'Skills', ar: 'المهارات' } },
   { id: 'about', label: { en: 'About', ar: 'نبذة' } },

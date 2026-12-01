@@ -1,31 +1,42 @@
-.exp { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
-.exp__side { position: sticky; top: 100px; display: grid; gap: 8px; }
-.exp__side .section-head { margin-bottom: 8px; }
-.exp__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.exp__row {
-  display: grid; grid-template-columns: 44px 1fr; gap: 12px;
-  padding: 28px 0; border-bottom: 1px solid var(--line); position: relative;
+/* Experience: chronology on the drawing rail. Marker column = rail. */
+.xp__head { max-width: 760px; }
+#experience > .wrap { position: relative; }
+.xp__turn { position: absolute; top: -40px; inset-inline-start: 50%; width: 1px; height: 1px; }
+.xp { list-style: none; margin: clamp(32px, 5vw, 56px) 0 0; padding: 0; }
+.xp__row {
+  display: grid; grid-template-columns: minmax(120px, 190px) minmax(0, 1fr);
+  gap: 0 clamp(16px, 3vw, 40px); padding: 30px 0; border-top: 1px solid var(--line); position: relative;
 }
-.exp__row::before {
-  content: ''; position: absolute; inset-inline-start: 0; top: -1px; height: 1px; width: 0;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .6s var(--ease);
+.xp__row:last-child { border-bottom: 1px solid var(--line); }
+.xp__mark {
+  position: absolute; top: 37px; inset-inline-start: calc(var(--rail) / -2 - 6.5px); width: 13px; height: 13px; border-radius: 50%;
+  border: 1.6px solid var(--line-strong); background: var(--bg); z-index: 2;
+  transition: border-color .3s, background .3s, box-shadow .3s;
 }
-.exp__row:hover::before { width: 100%; }
-.exp__idx { font: 500 12px/1.9 var(--font-mono); color: var(--accent); }
-.exp__body { display: grid; gap: 6px; }
-.exp__top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
-.exp__top h3 { font-size: clamp(19px, 1.8vw, 22px); font-weight: 600; transition: color .3s; }
-.exp__row:hover h3 { color: var(--accent); }
-.exp__date { font: 500 12.5px/1 var(--font-mono); color: var(--muted); white-space: nowrap; }
-.exp__company { color: var(--text); font-weight: 500; }
-.exp__company a { display: inline-flex; align-items: center; gap: 4px; }
-.exp__company a:hover { color: var(--accent); }
-.exp__company svg { width: 15px; height: 15px; }
-.exp__text { color: var(--muted); max-width: 620px; }
-.exp__tags { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 4px; font: 500 12px/1.6 var(--font-mono); color: var(--muted); }
-.exp__tags span + span::before { content: '·'; color: var(--accent); margin-inline-end: 14px; }
+.xp__mark.is-on { border-color: var(--route); background: var(--route); box-shadow: 0 0 0 5px var(--halo); }
+.xp__date { font: 500 13px/1.6 var(--font-mono); color: var(--muted); letter-spacing: .02em; }
+.xp__body { display: grid; gap: 8px; max-width: 720px; }
+.xp__body h3 { font-size: clamp(24px, 2.3vw, 28px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+.xp__company { font-weight: 500; font-size: 16px; }
+.xp__company a { display: inline-flex; align-items: center; gap: 4px; }
+.xp__company a:hover { color: var(--accent); }
+.xp__company svg { width: 15px; height: 15px; }
+.xp__text { color: var(--muted); font-size: 17px; line-height: 1.65; max-width: 68ch; }
+.xp__stack { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 2px; font: 500 12.5px/1.6 var(--font-mono); color: var(--muted); }
+.xp__case { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-weight: 500; color: var(--accent); justify-self: start; }
+.xp__case svg { width: 15px; height: 15px; transition: transform .25s var(--ease); }
+.xp__case:hover svg { transform: translateX(3px); }
+[dir='rtl'] .xp__case:hover svg { transform: scaleX(-1) translateX(3px); }
 
-@media (max-width: 900px) {
-  .exp { grid-template-columns: 1fr; }
-  .exp__side { position: static; }
+@media (max-width: 760px) {
+  .xp__row { grid-template-columns: minmax(0, 1fr); }
+  .xp__body { margin-top: 6px; }
 }
+
+/* Rows appear when the pen reaches their marker (reached rows stay visible). */
+.js-motion:not(.pen-static) .xp__row .xp__when, .js-motion:not(.pen-static) .xp__row .xp__body > * { opacity: 0; transform: translateY(8px); transition: opacity .32s ease-out, transform .32s ease-out; }
+.js-motion .xp__row.is-reached .xp__when, .js-motion .xp__row.is-reached .xp__body > * { opacity: 1; transform: none; }
+.js-motion .xp__row.is-reached .xp__body > :nth-child(2) { transition-delay: 40ms; }
+.js-motion .xp__row.is-reached .xp__body > :nth-child(3) { transition-delay: 60ms; }
+.js-motion .xp__row.is-reached .xp__body > :nth-child(4) { transition-delay: 70ms; }
+.js-motion .xp__row.is-reached .xp__case { transition-delay: 80ms; }

@@ -1,7 +1,7 @@
 // Work experience, newest first. Add a new object at the top for a new role.
 // `caseId` links a role to a case study in projects.js.
 export const experience = {
-  eyebrow: { en: '02 / Experience', ar: '02 / الخبرات' },
+  eyebrow: { en: '01 / Experience', ar: '01 / الخبرات' },
   title: { en: 'Experience', ar: 'الخبرات' },
   intro: { en: 'AI engineering and cloud solution work, in parallel.', ar: 'هندسة الذكاء الاصطناعي وحلول السحابة، جنباً إلى جنب.' },
   seeCase: { en: 'See the case study', ar: 'شاهد دراسة الحالة' },

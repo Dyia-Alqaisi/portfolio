@@ -23,7 +23,8 @@ const actions = (c) => {
 const muayin = (c) => {
   const demo = c.actions.find((a) => a.kind === 'demo');
   const [main, sub] = c.images;
-  const mainSrc = getLang() === 'ar' && main.srcAr ? main.srcAr : main.src;
+  const mainSrc = main.src;
+  const subSrc = getLang() === 'ar' && sub.srcAr ? sub.srcAr : sub.src;
   return `
   <article class="case" id="case-${c.id}" data-shape="none">
     <header class="case__head" data-stagger>
@@ -32,12 +33,18 @@ const muayin = (c) => {
       <p class="case__title" data-reveal>${t(c.title)}</p>
     </header>
     <div class="case__media">
-      <a class="shot shot--main" href="${demo.href}" target="_blank" rel="noopener" data-cursor="${t(projects.demoLabel)}" data-wipe>
+      <div class="case__main">
+      <a class="shot shot--main" href="${demo.href}" target="_blank" rel="noopener" data-cursor="${t(projects.demoLabel)}" data-frame>
         <span class="shot__chrome" aria-hidden="true"><i></i><i></i><i></i><span dir="ltr">muayin · live demo</span></span>
         <img src="./${mainSrc}" alt="${t(main.alt)}" width="1200" height="750" loading="lazy" decoding="async">
+        <span class="shot__note" aria-hidden="true"><svg viewBox="0 0 1200 750" preserveAspectRatio="none">
+          <circle cx="877" cy="376" r="26"/><path d="M877 402 C877 480 860 520 830 566"/>
+        </svg></span>
       </a>
-      <button type="button" class="shot shot--sub" data-wipe data-zoom="./${sub.src}" aria-label="${t(projects.enlarge)}: ${t(sub.alt)}" data-cursor="+">
-        <img src="./${sub.src}" alt="${t(sub.alt)}" width="1200" height="750" loading="lazy" decoding="async">
+      <p class="shot__caption"><b>1</b>${t(projects.annotation)}</p>
+      </div>
+      <button type="button" class="shot shot--sub" data-wipe data-zoom="./${subSrc}" aria-label="${t(projects.enlarge)}: ${t(sub.alt)}" data-cursor="+">
+        <img src="./${subSrc}" alt="${t(sub.alt)}" width="1200" height="750" loading="lazy" decoding="async">
       </button>
     </div>
     <div class="case__intro">
@@ -127,13 +134,12 @@ export default {
   render: () => `
   <section class="section" id="work">
     <div class="wrap">
-      <div class="stage-row work__head" data-shape="network" data-shape-fade="1" data-shape-scrub>
+      <div class="work__head">
         <div class="section-head">
           <span class="eyebrow" data-reveal>${t(projects.eyebrow)}</span>
           <h2 data-split>${t(projects.title)}</h2>
           <p data-reveal>${t(projects.intro)}</p>
         </div>
-        <div class="stage stage--wide" data-stage aria-hidden="true"><span class="stage__label" dir="ltr">model.layers = 5</span></div>
       </div>
       ${muayin(projects.cases[0])}
       ${rukon(projects.cases[1])}

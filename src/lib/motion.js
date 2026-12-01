@@ -18,6 +18,7 @@ export function initMotion() {
   document.documentElement.classList.add('js-motion');
 
   lenis = new Lenis({ duration: 1.15, smoothWheel: true, wheelMultiplier: 0.9 });
+  window.__lenis = lenis;   // used by the screenshot/QA scripts
   lenis.on('scroll', (e) => { ScrollTrigger.update(); velocityListeners.forEach((fn) => fn(e.velocity)); });
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);

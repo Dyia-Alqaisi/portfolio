@@ -3,33 +3,31 @@ import { t } from '../lib/i18n.js';
 import { icons } from '../lib/icons.js';
 import '../styles/experience.css';
 
+// Experience is the drawing's rail: each role has a marker the line passes through.
 export default {
   id: 'experience',
   render: () => `
-  <section class="section" id="experience" data-shape="none">
-    <div class="wrap exp">
-      <div class="exp__side">
-        <div class="section-head">
-          <span class="eyebrow" data-reveal>${t(experience.eyebrow)}</span>
-          <h2 data-split>${t(experience.title)}</h2>
-          <p data-reveal>${t(experience.intro)}</p>
-        </div>
+  <section class="section" id="experience">
+    <div class="wrap">
+      <span class="xp__turn" data-anchor="turn" aria-hidden="true"></span>
+      <div class="section-head xp__head">
+        <span class="eyebrow" data-reveal>${t(experience.eyebrow)}</span>
+        <h2 data-split>${t(experience.title)}</h2>
+        <p data-reveal>${t(experience.intro)}</p>
       </div>
-      <ol class="exp__list" data-stagger>
-        ${experience.items.map((x, i) => `
-        <li class="exp__row" data-reveal>
-          <span class="exp__idx" dir="ltr">${String(i + 1).padStart(2, '0')}</span>
-          <div class="exp__body">
-            <div class="exp__top">
-              <h3>${t(x.role)}</h3>
-              <span class="exp__date">${t(x.date)}</span>
-            </div>
-            <p class="exp__company">${x.link
+      <ol class="xp">
+        ${experience.items.map((x) => `
+        <li class="xp__row" data-pen>
+          <span class="xp__mark" data-rail aria-hidden="true"></span>
+          <div class="xp__when"><span class="xp__date">${t(x.date)}</span></div>
+          <div class="xp__body">
+            <h3>${t(x.role)}</h3>
+            <p class="xp__company">${x.link
               ? `<a href="${x.link}" target="_blank" rel="noopener">${x.company} ${icons.arrowUpRight}</a>`
               : x.company}</p>
-            <p class="exp__text">${t(x.text)}</p>
-            <p class="exp__tags">${x.tags.map((g) => `<span>${g}</span>`).join('')}</p>
-            ${x.caseId ? `<a class="exp__case" href="#${x.caseId === 'cloud' ? 'cloud' : `case-${x.caseId}`}">${t(experience.seeCase)} ${icons.arrow}</a>` : ''}
+            <p class="xp__text">${t(x.text)}</p>
+            <p class="xp__stack">${x.tags.map((g) => `<span>${g}</span>`).join('')}</p>
+            ${x.caseId ? `<a class="xp__case" href="#${x.caseId === 'cloud' ? 'cloud' : `case-${x.caseId}`}">${t(experience.seeCase)} ${icons.arrow}</a>` : ''}
           </div>
         </li>`).join('')}
       </ol>

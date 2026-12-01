@@ -7,7 +7,7 @@ export const onThemeChange = (fn) => listeners.push(fn);
 
 export function setTheme(theme) {
   document.documentElement.dataset.theme = theme;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#f5f8fc' : '#05070d');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#f5f3ea' : '#111719');
   try { localStorage.setItem(KEY, theme); } catch { /* storage blocked */ }
   listeners.forEach((fn) => fn(theme));
 }

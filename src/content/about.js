@@ -1,6 +1,6 @@
 // About + education + teaching & community.
 export const about = {
-  eyebrow: { en: '05 / About', ar: '05 / نبذة' },
+  eyebrow: { en: '06 / About', ar: '06 / نبذة' },
   title: { en: 'From trained models to systems that run.', ar: 'من نماذج مدرَّبة إلى أنظمة تعمل.' },
   paragraphs: [
     { en: 'I’m an AI engineer and cloud solution architect in Amman, Jordan. I like the whole path: data, training, honest evaluation, then shipping the model inside a product people can use — on a GPU, an ESP32 or the cloud.', ar: 'أعمل في هندسة الذكاء الاصطناعي ومعمارية الحلول السحابية من عمّان، الأردن. أحب المسار كاملاً: البيانات، التدريب، التقييم الصادق، ثم إطلاق النموذج داخل منتج يستخدمه الناس — على GPU أو ESP32 أو السحابة.' },
