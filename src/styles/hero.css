@@ -42,8 +42,8 @@
 .js-motion .hero__in { opacity: 0; }
 .js-motion [data-split] { opacity: 0; }
 
-@media (max-width: 860px) {
-  .hero__stage { position: relative; top: auto; transform: none; inset-inline-end: auto; width: 100%; aspect-ratio: auto; height: 240px; }
+@media (max-width: 1100px) {
+  .hero__stage { position: relative; top: auto; transform: none; inset-inline-end: auto; width: 100%; aspect-ratio: auto; height: clamp(240px, 34vw, 340px); }
   .hero__inner { display: flex; flex-direction: column; align-items: flex-start; }
   .hero__inner > * { order: 1; }
   .hero__inner > .hero__cta { order: 2; }
