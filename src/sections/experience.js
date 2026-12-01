@@ -6,7 +6,7 @@ import '../styles/experience.css';
 export default {
   id: 'experience',
   render: () => `
-  <section class="section" id="experience" data-shape="cloud" data-shape-fade="1">
+  <section class="section" id="experience" data-shape="none">
     <div class="wrap exp">
       <div class="exp__side">
         <div class="section-head">
@@ -14,7 +14,6 @@ export default {
           <h2 data-split>${t(experience.title)}</h2>
           <p data-reveal>${t(experience.intro)}</p>
         </div>
-        <div class="stage stage--tall" data-stage aria-hidden="true"><span class="stage__label" dir="ltr">cloud → compute → model</span></div>
       </div>
       <ol class="exp__list" data-stagger>
         ${experience.items.map((x, i) => `
@@ -30,6 +29,7 @@ export default {
               : x.company}</p>
             <p class="exp__text">${t(x.text)}</p>
             <p class="exp__tags">${x.tags.map((g) => `<span>${g}</span>`).join('')}</p>
+            ${x.caseId ? `<a class="exp__case" href="#${x.caseId === 'cloud' ? 'cloud' : `case-${x.caseId}`}">${t(experience.seeCase)} ${icons.arrow}</a>` : ''}
           </div>
         </li>`).join('')}
       </ol>

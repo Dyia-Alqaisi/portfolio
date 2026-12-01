@@ -44,3 +44,6 @@
 @media (max-width: 1000px) { .skills, .certs { grid-template-columns: repeat(2, 1fr); } .contact__list { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 900px) { .stage--square { height: 280px; } }
 @media (max-width: 600px) { .skills, .certs, .contact__list { grid-template-columns: 1fr; } }
+
+.skill__used { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.skill__used span { font: 500 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-inline-end: 6px; }

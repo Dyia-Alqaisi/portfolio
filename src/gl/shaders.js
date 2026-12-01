@@ -27,7 +27,7 @@ float snoise(vec3 v){
 export const vertex = /* glsl */ `
 ${noise}
 uniform sampler2D uShapes;
-uniform float uRows, uFrom, uTo, uMix, uTime, uNoise, uScatter, uSize, uPixelRatio, uAspect, uMouseForce, uPulse, uPulseSpeed, uBack, uBakeSlot;
+uniform float uRows, uFrom, uTo, uMix, uTime, uNoise, uScatter, uSize, uPixelRatio, uAspect, uMouseForce, uPulse, uPulseSpeed, uBack, uBakeSlot, uLight;
 uniform vec2 uMouse, uDepth;
 uniform vec3 uColA, uColB, uColC;
 attribute float aIndex;
@@ -45,6 +45,11 @@ float progOf(float w) { return w - 2.0 * floor(w * 0.5); }
 float carryOf(float w) { return floor(w * 0.5) / 100.0; }
 
 void main() {
+  // Light theme = "ink on paper": keep only structural particles (≈40%) + pulse carriers; glow does not work on white.
+  float isPulse = step(1.5, aRand.w);
+  float keep = mix(1.0, max(step(aRand.y, 0.40) * step(aRand.w, 0.5), isPulse), uLight);
+  if (keep < 0.5) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); gl_PointSize = 0.0; vAlpha = 0.0; vColor = vec3(0.0); vCore = 0.0; return; }
+
   vec4 A = shapeTex(uFrom), B = shapeTex(uTo);
 
   // Staggered morph: each particle departs at its own time.
@@ -56,7 +61,7 @@ void main() {
 
   // Burst mid-transition (plus any burst carried over from an interrupted morph), then re-form.
   float burst = max(sin(m * 3.14159), carryOf(A.w) * (1.0 - m));
-  float drift = aRand.w > 0.5 ? 2.2 : 1.0;
+  float drift = (aRand.w > 0.5 ? 2.2 : 1.0) * (1.0 - uLight * 0.6);
   vec3 q = base * 0.55 + vec3(uTime * 0.06);
   vec3 flow = vec3(snoise(q), snoise(q + 31.7), snoise(q + 57.3));
   vec3 p = base + flow * (uNoise * drift + burst * uScatter * (0.5 + aRand.y));
@@ -74,30 +79,29 @@ void main() {
   // Data pulse: one front travels along each shape's flow (layer to layer, rack to cloud...).
   float band = fract(prog - uTime * uPulseSpeed);
   float pulse = (1.0 - smoothstep(0.0, 0.07, band)) * (1.0 - burst);
-  float isPulse = step(1.5, aRand.w);
   float lit = pulse * mix(0.35, 1.0, isPulse) * uPulse;
 
   // Depth: rear of each shape recedes.
   float depth = 1.0 - smoothstep(uDepth.x, uDepth.y, -mv.z);
   float role = aRand.w < 0.5 ? 1.15 : aRand.w < 1.5 ? 0.5 : 0.9;
-  float size = uSize * (0.6 + aRand.y * 0.7) * (0.75 + depth * 0.5) * (1.0 + lit * 0.7 + push * 0.6);
+  float size = uSize * (0.6 + aRand.y * 0.7) * (0.75 + depth * 0.5) * (1.0 + lit * (0.7 + uLight * 0.6) + push * 0.6) * (1.0 + uLight * 0.15);
   gl_PointSize = size * uPixelRatio * (15.0 / -mv.z);
 
   vColor = mix(mix(uColA, uColB, aRand.z), uColC, clamp(lit + push * 0.4, 0.0, 1.0));
-  vAlpha = role * mix(uBack, 1.0, depth) * (1.0 - burst * 0.25) + lit * 0.45;
+  vAlpha = role * mix(uBack, 1.0, mix(depth, depth * depth, uLight)) * (1.0 - burst * 0.25) + lit * 0.45;
   vCore = lit;
 }`;
 
 export const fragment = /* glsl */ `
-uniform float uOpacity, uFade;
+uniform float uOpacity, uFade, uLight;
 varying vec3 vColor;
 varying float vAlpha;
 varying float vCore;
 void main() {
   float d = length(gl_PointCoord - 0.5);
   // Tight core + faint halo.
-  float core = 1.0 - smoothstep(0.0, 0.22, d);
-  float halo = (1.0 - smoothstep(0.1, 0.5, d)) * (0.2 + vCore * 0.15);
+  float core = mix(1.0 - smoothstep(0.0, 0.22, d), 1.0 - smoothstep(0.3, 0.5, d), uLight);   // light: crisp solid dot
+  float halo = (1.0 - smoothstep(0.1, 0.5, d)) * (0.2 + vCore * 0.15) * (1.0 - uLight);
   float a = core + halo;
   if (a < 0.01) discard;
   gl_FragColor = vec4(vColor, a * vAlpha * uOpacity * uFade);

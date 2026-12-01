@@ -24,7 +24,7 @@ const st = {
 
 const palette = {
   dark: { a: '#22d3ee', b: '#3b82f6', c: '#d9f7ff', opacity: 1, back: 0.7, blending: THREE.AdditiveBlending },
-  light: { a: '#0e7490', b: '#1d4ed8', c: '#0369a1', opacity: 0.95, back: 0.3, blending: THREE.NormalBlending },
+  light: { a: '#0f2a4a', b: '#1d4ed8', c: '#06b6d4', opacity: 0.78, back: 0.1, blending: THREE.NormalBlending },
 };
 
 export function initGL() {
@@ -80,7 +80,7 @@ export function initGL() {
       uAspect: { value: 1 }, uMouse: { value: new THREE.Vector2(9, 9) }, uMouseForce: { value: 0 },
       uColA: { value: new THREE.Color() }, uColB: { value: new THREE.Color() }, uColC: { value: new THREE.Color() },
       uOpacity: { value: 1 }, uFade: { value: 0 }, uPulse: { value: 1 }, uPulseSpeed: { value: 0.25 },
-      uDepth: { value: new THREE.Vector2(6.5, 10) }, uBack: { value: 0.7 },
+      uDepth: { value: new THREE.Vector2(6.5, 10) }, uBack: { value: 0.7 }, uLight: { value: 0 },
     },
   });
   recolor();
@@ -126,7 +126,7 @@ function boxTarget(el, name, outPos) {
 }
 
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-let last = performance.now(), slowFrames = 0, sig = '';
+let last = performance.now(), slowFrames = 0, sig = '', cleared = false;
 function tick() {
   const now = performance.now(), dtRaw = (now - last) / 1000, dt = Math.min(dtRaw, 0.05);
   last = now;
@@ -152,7 +152,7 @@ function tick() {
     st.pos.lerp(st.tPos, k);
     st.scale += (st.tScale - st.scale) * k;
   }
-  st.fade += (st.tFade - st.fade) * (reducedMotion ? 1 : 1 - Math.exp(-3 * dt));
+  st.fade += (st.tFade - st.fade) * (reducedMotion ? 1 : 1 - Math.exp(-(st.tFade < st.fade ? 8 : 3) * dt));
   outer.position.copy(st.pos);
   outer.scale.setScalar(st.scale);
   u.uFade.value = st.fade;
@@ -173,6 +173,9 @@ function tick() {
     outer.rotation.y += (st.tRot.y + sway + st.mx * 0.18 - outer.rotation.y) * k;
     outer.rotation.z += (st.tRot.z - outer.rotation.z) * k;
     placeLabels();
+    // Invisible: clear once, then skip GPU work until the shape is needed again.
+    if (st.tFade === 0 && st.fade < 0.005) { if (!cleared) { renderer.clear(); cleared = true; } return; }
+    cleared = false;
     renderer.render(scene, camera);
   } else {
     outer.rotation.copy(st.tRot);
@@ -210,6 +213,7 @@ export function recolor() {
   mat.uniforms.uColC.value.set(p.c);
   mat.uniforms.uOpacity.value = p.opacity;
   mat.uniforms.uBack.value = p.back;
+  mat.uniforms.uLight.value = p === palette.light ? 1 : 0;
   mat.blending = p.blending;
   mat.needsUpdate = true;
   needsRender = true;
@@ -273,6 +277,9 @@ export function morphTo(name, el, { fade = 1 } = {}) {
     onComplete: () => { st.flight = 1; },
   });
 }
+
+// Fade the shape out (sections that need a clean reading background).
+export function hideShape() { if (!scrubbing) st.tFade = 0; }
 
 // Scroll-scrubbed transition (signature moment): progress p (0..1) drives morph, flight and orientation.
 export function scrubMorph(fromName, toName, fromEl, toEl, p) {

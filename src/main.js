@@ -10,7 +10,7 @@ import { sections } from './sections/index.js';
 import { renderNav, initNav } from './sections/nav.js';
 import { initMotion, refreshReveals, bindShapes, onVelocity, getLenis } from './lib/motion.js';
 import { onThemeChange } from './lib/theme.js';
-import { initGL, morphTo, scrubMorph, recolor, onScrollVelocity } from './gl/scene.js';
+import { initGL, morphTo, scrubMorph, hideShape, recolor, onScrollVelocity } from './gl/scene.js';
 import { initCursor } from './lib/cursor.js';
 import { runPreloader } from './lib/preloader.js';
 
@@ -29,7 +29,7 @@ function render() {
 
 function afterRender() {
   refreshReveals();
-  bindShapes(morphTo, scrubMorph);
+  bindShapes(morphTo, scrubMorph, hideShape);
 }
 
 function switchLang(lang) {

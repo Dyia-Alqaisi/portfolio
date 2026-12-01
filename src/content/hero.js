@@ -1,28 +1,14 @@
-// Top of the page.
+// Top of the page. No metrics here: numbers belong to the projects.
 export const hero = {
   eyebrow: { en: 'Applied Intelligence', ar: 'ذكاء اصطناعي تطبيقي' },
-  buildPrefix: { en: 'I build', ar: 'أبني' },
-  // Phrases that rotate after buildPrefix
-  rotating: [
-    { en: 'machine learning models', ar: 'نماذج تعلّم الآلة' },
-    { en: 'computer vision systems', ar: 'أنظمة رؤية حاسوبية' },
-    { en: 'LLM & RAG pipelines', ar: 'أنظمة نماذج لغوية و RAG' },
-    { en: 'AI agents that do real work', ar: 'وكلاء ذكاء اصطناعي ينجزون عملاً حقيقياً' },
-    { en: 'edge AI on tiny chips', ar: 'ذكاء اصطناعي على شرائح صغيرة' },
-    { en: 'cloud architectures that scale', ar: 'معماريات سحابية قابلة للتوسّع' },
-  ],
   lead: {
-    en: 'I design, train and ship AI systems — computer vision, LLM/RAG and agents — and architect the cloud they run on. Every result here is a measured number.', ar: 'أصمّم أنظمة الذكاء الاصطناعي وأدرّبها وأطلقها — رؤية حاسوبية ونماذج لغوية و RAG ووكلاء — وأصمّم السحابة التي تعمل عليها. كل نتيجة هنا رقم مُقاس.',
+    en: 'I build and deploy AI applications, and help businesses design and price cloud solutions.',
+    ar: 'أبني تطبيقات الذكاء الاصطناعي وأنشرها، وأساعد الشركات في تصميم الحلول السحابية وتسعيرها.',
   },
+  status: { en: 'Open to AI engineering and cloud solution roles', ar: 'متاح لوظائف هندسة الذكاء الاصطناعي والحلول السحابية' },
   cta: {
-    work: { en: 'View my work', ar: 'شاهد أعمالي' },
-    contact: { en: 'Save contact', ar: 'احفظ جهة الاتصال' },
+    work: { en: 'View selected work', ar: 'شاهد الأعمال المختارة' },
     cv: { en: 'Download CV', ar: 'تحميل السيرة الذاتية' },
+    contact: { en: 'Contact me', ar: 'تواصل معي' },
   },
-  // Real, measured numbers only.
-  stats: [
-    { value: '99.71%', label: { en: 'Image classifier test accuracy', ar: 'دقة مصنّف الصور على بيانات الاختبار' } },
-    { value: '~91%', label: { en: 'Stress classification, Rukon360°', ar: 'تصنيف التوتر، ركن360°' } },
-    { value: '0.955', label: { en: 'AUC-ROC, GAN fraud detection', ar: 'AUC-ROC، كشف الاحتيال بشبكات GAN' } },
-  ],
 };

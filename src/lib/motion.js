@@ -77,6 +77,14 @@ export function refreshReveals() {
     });
   });
 
+  // Case-study screenshots: a short, quiet entrance. Images are never cropped or zoomed.
+  gsap.utils.toArray('[data-wipe]').forEach((el, i) => {
+    gsap.fromTo(el, { opacity: 0, y: 16, clipPath: 'inset(0% 0% 12% 0% round 12px)' }, {
+      opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0% round 12px)', duration: 0.65, ease: 'power2.out', delay: (i % 2) * 0.1,
+      scrollTrigger: { id: 'fx-wipe', trigger: el, start: 'top 88%', once: true },
+    });
+  });
+
   // Parallax drift for decorated elements.
   gsap.utils.toArray('[data-speed]').forEach((el) => {
     gsap.to(el, {
@@ -91,18 +99,18 @@ export function refreshReveals() {
 // Sections declare data-shape="network" (+ data-shape-fade[-mobile]) and contain one [data-stage] box.
 // The active section (center band, ~20vh hysteresis) owns the 3D shape.
 // A section with data-shape-scrub is reached by a scroll-scrubbed transformation from the previous one.
-export function bindShapes(morphTo, scrubMorph) {
+export function bindShapes(morphTo, scrubMorph, hideShape) {
   ScrollTrigger.getAll().forEach((st) => st.vars.id?.startsWith('fx-shape') && st.kill());
   const secs = [...document.querySelectorAll('[data-shape]')];
   const narrow = () => window.matchMedia('(max-width: 900px)').matches;
   const stageOf = (sec) => sec.querySelector('[data-stage]') || sec;
   secs.forEach((sec, i) => {
-    const go = () => morphTo(sec.dataset.shape, stageOf(sec), {
+    const go = () => sec.dataset.shape === 'none' ? hideShape?.() : morphTo(sec.dataset.shape, stageOf(sec), {
       fade: Number((narrow() && sec.dataset.shapeFadeMobile) || sec.dataset.shapeFade || 1),
     });
     ScrollTrigger.create({ id: 'fx-shape', trigger: sec, start: 'top 60%', end: 'bottom 40%', onEnter: go, onEnterBack: go });
 
-    const prev = secs[i - 1];
+    const prev = [...secs.slice(0, i)].reverse().find((s) => s.dataset.shape !== 'none');
     if (prev && sec.hasAttribute('data-shape-scrub') && scrubMorph) {
       const run = (p) => scrubMorph(prev.dataset.shape, sec.dataset.shape, stageOf(prev), stageOf(sec), p);
       ScrollTrigger.create({
