@@ -8,7 +8,7 @@
     <meta property="og:title" content="Dyia Alqaisi | AI Engineer &amp; Cloud Solutions" />
     <meta property="og:description" content="Applied AI systems and the cloud they run on: ML, computer vision, LLM/RAG, agents, edge AI." />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#05070d" />
+    <meta name="theme-color" content="#111719" />
     <script>
       // Apply saved theme and language before first paint.
       try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
@@ -21,11 +21,19 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
+    <div id="preloader" class="pre" aria-hidden="true">
+      <div class="pre__inner">
+        <div class="pre__mask"><span class="pre__name"></span></div>
+        <span class="pre__line"></span>
+      </div>
+    </div>
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
     <a class="skip" href="#main">Skip to content</a>
     <header id="nav" class="nav"></header>
     <main id="main"></main>

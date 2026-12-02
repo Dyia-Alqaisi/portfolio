@@ -1,0 +1,27 @@
+.csteps { list-style: none; margin: clamp(40px, 6vw, 72px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 clamp(16px, 3vw, 40px); counter-reset: s; }
+.cstep { display: grid; gap: 8px; align-content: start; padding-top: 22px; border-top: 1px solid var(--line); position: relative; }
+.cstep::before { content: ''; position: absolute; top: -1px; inset-inline-start: 0; height: 1px; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 1s var(--ease); }
+.cstep.is-on::before, .cstep:hover::before { width: 100%; }
+.cstep__n { font: 500 12px/1 var(--font-mono); color: var(--accent); }
+.cstep strong { font: 600 20px/1.3 var(--font-display); }
+.cstep span:last-child { color: var(--muted); font-size: 15px; }
+
+.cevidence { margin-top: clamp(40px, 6vw, 64px); }
+.cevidence ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+.cevidence li { display: grid; gap: 6px; padding: 18px 20px 18px 0; border-bottom: 1px solid var(--line); align-content: start; }
+[dir='rtl'] .cevidence li { padding: 18px 0 18px 20px; }
+.cevidence__k { font: 500 11.5px/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.cevidence a { display: inline-flex; align-items: center; gap: 4px; font-weight: 500; }
+.cevidence a:hover { color: var(--accent); }
+.cevidence a svg { width: 14px; height: 14px; }
+.cevidence li > span:last-child { font-weight: 500; }
+
+.exp__case { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-weight: 500; font-size: 14.5px; color: var(--accent); }
+.exp__case svg { width: 15px; height: 15px; transition: transform .25s var(--ease); }
+.exp__case:hover svg { transform: translateX(3px); }
+[dir='rtl'] .exp__case:hover svg { transform: scaleX(-1) translateX(3px); }
+
+@media (max-width: 900px) {
+  .csteps { grid-template-columns: repeat(2, 1fr); row-gap: 24px; }
+  .cevidence ul { grid-template-columns: 1fr; }
+}

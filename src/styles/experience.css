@@ -1,19 +1,39 @@
-.exp { display: grid; grid-template-columns: 0.8fr 1.6fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
-.exp__head { position: sticky; top: 110px; }
-.exp__list { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 18px; }
-.exp__list::before { content: ''; position: absolute; inset-block: 8px; inset-inline-start: 7px; width: 1px; background: linear-gradient(var(--accent), var(--line) 30%, var(--line)); }
-.exp__item { position: relative; padding-inline-start: 38px; display: grid; gap: 10px; }
-.exp__dot { position: absolute; inset-inline-start: 0; top: 4px; width: 15px; height: 15px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 12%, transparent); }
-.exp__date { font: 500 13px/1 var(--font-mono); color: var(--accent); letter-spacing: .04em; }
-.exp__card { padding: 24px 26px; display: grid; gap: 8px; }
-.exp__card:hover { transform: translateX(4px); }
-[dir='rtl'] .exp__card:hover { transform: translateX(-4px); }
-.exp__card h3 { font-size: 21px; font-weight: 600; }
-.exp__company { color: var(--muted); font-weight: 500; }
-.exp__company a { display: inline-flex; align-items: center; gap: 4px; color: var(--text); }
-.exp__company a:hover { color: var(--accent); }
-.exp__company svg { width: 15px; height: 15px; }
-.exp__text { color: var(--muted); }
-.exp__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+/* Experience: chronology on the drawing rail. Marker column = rail. */
+.xp__head { max-width: 760px; }
+#experience > .wrap { position: relative; }
+.xp__turn { position: absolute; top: -40px; inset-inline-start: 50%; width: 1px; height: 1px; }
+.xp { list-style: none; margin: clamp(32px, 5vw, 56px) 0 0; padding: 0; }
+.xp__row {
+  display: grid; grid-template-columns: minmax(120px, 190px) minmax(0, 1fr);
+  gap: 0 clamp(16px, 3vw, 40px); padding: 30px 0; border-top: 1px solid var(--line); position: relative;
+}
+.xp__row:last-child { border-bottom: 1px solid var(--line); }
+.xp__mark {
+  position: absolute; top: 37px; inset-inline-start: calc(var(--rail) / -2 - 6.5px); width: 13px; height: 13px; border-radius: 50%;
+  border: 1.6px solid var(--line-strong); background: var(--bg); z-index: 2;
+  transition: border-color .3s, background .3s, box-shadow .3s;
+}
+.xp__mark.is-on { border-color: var(--route); background: var(--route); box-shadow: 0 0 0 5px var(--halo); }
+.xp__date { font: 500 13px/1.6 var(--font-mono); color: var(--muted); letter-spacing: .02em; }
+.xp__body { display: grid; gap: 8px; max-width: 720px; }
+.xp__body h3 { font-size: clamp(24px, 2.3vw, 28px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+.xp__company { font-weight: 500; font-size: 16px; }
+.xp__company a { display: inline-flex; align-items: center; gap: 4px; }
+.xp__company a:hover { color: var(--accent); }
+.xp__company svg { width: 15px; height: 15px; }
+.xp__text { color: var(--muted); font-size: 17px; line-height: 1.65; max-width: 68ch; }
+.xp__stack { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 2px; font: 500 12.5px/1.6 var(--font-mono); color: var(--muted); }
+.xp__case { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-weight: 500; color: var(--accent); justify-self: start; }
+.xp__case svg { width: 15px; height: 15px; transition: transform .25s var(--ease); }
+.xp__case:hover svg { transform: translateX(3px); }
+[dir='rtl'] .xp__case:hover svg { transform: scaleX(-1) translateX(3px); }
 
-@media (max-width: 900px) { .exp { grid-template-columns: 1fr; } .exp__head { position: static; } }
+@media (max-width: 760px) {
+  .xp__row { grid-template-columns: minmax(0, 1fr); }
+  .xp__body { margin-top: 6px; }
+}
+
+/* Luminous spine: markers light up as each role scrolls into view. */
+.xp { position: relative; padding-inline-start: var(--rail); }
+.xp::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: calc(var(--rail) / 2); width: 1px; background: linear-gradient(var(--c-input), var(--c-think) 50%, var(--c-out)); opacity: .55; }
+.xp__mark { inset-inline-start: calc(var(--rail) / -2 - 6.5px); }

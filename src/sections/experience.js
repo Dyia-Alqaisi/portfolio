@@ -3,31 +3,39 @@ import { t } from '../lib/i18n.js';
 import { icons } from '../lib/icons.js';
 import '../styles/experience.css';
 
+// Experience is the drawing's rail: each role has a marker the line passes through.
 export default {
   id: 'experience',
   render: () => `
   <section class="section" id="experience">
-    <div class="wrap exp">
-      <div class="section-head exp__head" data-reveal>
-        <span class="eyebrow">${t(experience.eyebrow)}</span>
-        <h2>${t(experience.title)}</h2>
-        <p>${t(experience.intro)}</p>
+    <div class="wrap">
+      <span class="xp__turn" data-anchor="turn" aria-hidden="true"></span>
+      <div class="section-head xp__head">
+        <span class="eyebrow" data-reveal>${t(experience.eyebrow)}</span>
+        <h2 data-split>${t(experience.title)}</h2>
+        <p data-reveal>${t(experience.intro)}</p>
       </div>
-      <ol class="exp__list" data-stagger>
+      <ol class="xp">
         ${experience.items.map((x) => `
-        <li class="exp__item" data-reveal>
-          <span class="exp__dot" aria-hidden="true"></span>
-          <div class="exp__meta"><span class="exp__date">${t(x.date)}</span></div>
-          <div class="card exp__card">
+        <li class="xp__row" data-reveal>
+          <span class="xp__mark" data-rail aria-hidden="true"></span>
+          <div class="xp__when"><span class="xp__date">${t(x.date)}</span></div>
+          <div class="xp__body">
             <h3>${t(x.role)}</h3>
-            <p class="exp__company">${x.link
+            <p class="xp__company">${x.link
               ? `<a href="${x.link}" target="_blank" rel="noopener">${x.company} ${icons.arrowUpRight}</a>`
               : x.company}</p>
-            <p class="exp__text">${t(x.text)}</p>
-            <div class="exp__tags">${x.tags.map((g) => `<span class="chip">${g}</span>`).join('')}</div>
+            <p class="xp__text">${t(x.text)}</p>
+            <p class="xp__stack">${x.tags.map((g) => `<span>${g}</span>`).join('')}</p>
+            ${x.caseId ? `<a class="xp__case" href="#${x.caseId === 'cloud' ? 'cloud' : `case-${x.caseId}`}">${t(experience.seeCase)} ${icons.arrow}</a>` : ''}
           </div>
         </li>`).join('')}
       </ol>
     </div>
   </section>`,
+
+  init() {
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.querySelector('.xp__mark')?.classList.add('is-on')), { rootMargin: '0px 0px -35% 0px' });
+    document.querySelectorAll('.xp__row').forEach((r) => io.observe(r));
+  },
 };

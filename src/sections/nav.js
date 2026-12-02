@@ -6,7 +6,7 @@ import { getTheme, toggleTheme } from '../lib/theme.js';
 const themeIcon = () => (getTheme() === 'dark' ? icons.sun : icons.moon);
 const themeLabel = () => t(getTheme() === 'dark' ? ui.toLight : ui.toDark);
 
-let io, scrollBound = false;
+let io, scrollBound = false, escBound = false;
 
 export function renderNav(present) {
   const items = nav.filter((n) => present.includes(n.id));
@@ -42,14 +42,21 @@ export function initNav({ onLang }) {
   });
 
   const btn = document.getElementById('nav-menu');
-  const close = () => { el.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); btn.innerHTML = icons.menu; };
+  const list = document.getElementById('nav-links');
+  const mq = window.matchMedia('(max-width: 860px)');
+  const sync = () => { list.inert = mq.matches && !el.classList.contains('is-open'); };
+  const close = () => { el.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); btn.innerHTML = icons.menu; sync(); };
   btn.addEventListener('click', () => {
-    const open = !el.classList.contains('is-open');
-    el.classList.toggle('is-open', open);
-    btn.setAttribute('aria-expanded', String(open));
-    btn.innerHTML = open ? icons.close : icons.menu;
+    if (el.classList.contains('is-open')) return close();
+    el.classList.add('is-open');
+    btn.setAttribute('aria-expanded', 'true');
+    btn.innerHTML = icons.close;
+    sync();
   });
+  mq.onchange = sync;
+  sync();
   el.querySelectorAll('.nav__links a').forEach((a) => a.addEventListener('click', close));
+  if (!escBound) { escBound = true; document.addEventListener('keydown', (e) => { const b = document.getElementById('nav-menu'); if (e.key === 'Escape' && b?.getAttribute('aria-expanded') === 'true') { b.click(); b.focus(); } }); }
 
   // Highlight the menu item of the section in view.
   io?.disconnect();

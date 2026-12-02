@@ -1,0 +1,18 @@
+/* The page-long drawing line */
+html { overflow-anchor: none; }   /* the moving pen must never be used as a scroll anchor */
+.drawline { position: absolute; top: 0; left: 0; z-index: 0; pointer-events: none; overflow-anchor: none; }
+.drawline svg { display: block; overflow: visible; }
+.drawline__guide { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 6; }
+.drawline__ink { fill: none; stroke: var(--route); stroke-width: 1.5; }
+.drawline__tip { fill: var(--bg); stroke: var(--route); stroke-width: 1.5; transition: opacity .3s; }
+.pen-static .drawline__tip { display: none; }
+#main, .footer { position: relative; z-index: 1; }
+
+/* Sample phase: the old WebGL stages are not used by this direction (sections get redrawn in the rollout). */
+.stage { display: none; }
+.stage-row { grid-template-columns: 1fr; }
+
+/* Every section reserves the rail gutter on its start side, so the line never crosses text. */
+.section > .wrap { padding-inline-start: calc(var(--gutter) + var(--rail)); }
+.drawline { transition: opacity .6s ease; }
+.js-motion:not(.pen-ready) .drawline { opacity: 0; }

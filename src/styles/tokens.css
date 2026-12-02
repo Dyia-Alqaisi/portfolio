@@ -1,48 +1,77 @@
-/* Design tokens. Change colors/fonts here and the whole site follows. */
+/* Design tokens — "Light in the Cloud".
+   Dark = night sky, glowing intelligence. Light = daylight sky, white cloud, cobalt signals.
+   Colour meaning (also used in the project explainers):
+   --c-input = data coming in · --c-think = model processing · --c-out = output · --c-human = human decision */
 :root {
   --font-display: 'Space Grotesk', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
-  --radius: 18px;
-  --radius-sm: 10px;
-  --max: 1180px;
-  --gutter: clamp(16px, 4vw, 40px);
+  --radius: 14px;
+  --radius-sm: 8px;
+  --max: 1240px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --rail: clamp(28px, 4vw, 56px);
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
 
-/* Dark (default) */
 :root,
 [data-theme='dark'] {
-  --bg: #05070d;
-  --bg-2: #0a0f1a;
-  --surface: rgba(148, 197, 255, 0.04);
-  --surface-2: rgba(148, 197, 255, 0.08);
-  --line: rgba(148, 197, 255, 0.12);
-  --text: #e8eef8;
-  --muted: #8a98ad;
-  --accent: #22d3ee;
-  --accent-2: #3b82f6;
-  --accent-ink: #001018;
-  --glow: rgba(34, 211, 238, 0.35);
-  --particle: 34, 211, 238;
+  --bg: #0b1020;
+  --bg-2: #121935;
+  --surface: rgba(148, 170, 255, 0.05);
+  --surface-2: rgba(148, 170, 255, 0.09);
+  --panel: rgba(16, 22, 46, 0.72);
+  --line: rgba(160, 180, 255, 0.14);
+  --line-strong: rgba(160, 180, 255, 0.28);
+  --text: #eef1fb;
+  --muted: #a3acc8;
+  --accent: #7de3d4;
+  --accent-2: #8fb4ff;
+  --accent-ink: #06121a;
+  --glow: rgba(125, 227, 212, 0.35);
+  --c-input: #6aa8ff;
+  --c-think: #a395ff;
+  --c-out: #7de3d4;
+  --c-human: #f5b84a;
+  --ink: #eef1fb;
+  --stroke-1: #c9d3f2;
+  --stroke-2: #56628c;
+  --route: #7de3d4;
+  --halo: rgba(125, 227, 212, 0.18);
+  --shadow: 0 30px 60px -30px rgba(0, 0, 0, .6);
+  --panel-top: #1d2648;
+  --panel-bot: #141b36;
+  --edge: rgba(170, 190, 255, .12);
   color-scheme: dark;
 }
 
-/* Light */
 [data-theme='light'] {
-  --bg: #f5f8fc;
+  --bg: #f3f5f9;
   --bg-2: #ffffff;
-  --surface: rgba(255, 255, 255, 0.75);
-  --surface-2: rgba(8, 145, 178, 0.08);
-  --line: rgba(15, 40, 80, 0.1);
-  --text: #0b1424;
-  --muted: #53627a;
-  --accent: #0891b2;
-  --accent-2: #2563eb;
+  --surface: rgba(20, 26, 43, 0.03);
+  --surface-2: rgba(42, 79, 214, 0.07);
+  --panel: rgba(255, 255, 255, 0.78);
+  --line: rgba(20, 26, 43, 0.1);
+  --line-strong: rgba(20, 26, 43, 0.22);
+  --text: #141a2b;
+  --muted: #545d75;
+  --accent: #0f8f7e;
+  --accent-2: #2a4fd6;
   --accent-ink: #ffffff;
-  --glow: rgba(8, 145, 178, 0.3);
-  --particle: 8, 145, 178;
+  --glow: rgba(42, 79, 214, 0.22);
+  --c-input: #2a5bd7;
+  --c-think: #5b3fd0;
+  --c-out: #0f8f7e;
+  --c-human: #b7791f;
+  --ink: #141a2b;
+  --stroke-1: #2b3550;
+  --stroke-2: #8892ad;
+  --route: #2a4fd6;
+  --halo: transparent;
+  --shadow: 0 24px 50px -28px rgba(20, 26, 43, .35);
+  --panel-top: #ffffff;
+  --panel-bot: #eef1f7;
+  --edge: rgba(20, 26, 43, .12);
   color-scheme: light;
 }
-[data-theme='light'] .card { box-shadow: 0 1px 2px rgba(15, 40, 80, .04), 0 12px 32px -18px rgba(15, 40, 80, .18); }

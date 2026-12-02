@@ -17,9 +17,10 @@ main ──► feature branch ──► edit ──► pull request ──► CI
 | Name, links, phone, email, menu | `src/content/profile.js` |
 | Hero text, rotating phrases, stats | `src/content/hero.js` |
 | About, education, volunteering | `src/content/about.js` |
-| Jobs | `src/content/experience.js` (newest at the top) |
-| Projects | `src/content/projects.js` |
-| Videos and web builds | `src/content/creative.js` + files in `public/media/` |
+| Jobs | `src/content/experience.js` (newest at the top; `caseId` links a job to its case study) |
+| Cloud solutions section | `src/content/cloud.js` |
+| Projects | `src/content/projects.js` — `cases` (full case studies with screenshots, demo, results, limits), `more` (3 cards), `archive` |
+| Project screenshots | `public/projects/<name>/` |
 | Skills and certificates | `src/content/skills.js` |
 | Contact text | `src/content/contact.js` |
 | CV file | replace `public/Dyia_Alqaisi_CV.pdf` (keep the name) |
@@ -63,11 +64,17 @@ Branch names: `feat/…` new things, `fix/…` corrections, `content/…` text-o
 
 ## Adding things
 
-- **Project**: copy one `{ … }` block in `projects.js`, change it. `visual` is the drawn icon:
-  `signals | grid | graph | chip | face | curve | arm | scan`. `category`: `ml`, `genai`, `edge`.
-- **Video**: put `name.mp4` (vertical, small — 540px wide) and `name.jpg` (poster) in `public/media/`, add an item in `creative.js`.
-  Make the small copy with: `ffmpeg -i in.mp4 -vf scale=540:-2 -crf 28 -c:a aac -b:a 64k -movflags +faststart name.mp4`
+- **Small project card**: copy one block in `more` in `projects.js`. `visual` is the drawn icon: `signals | grid | graph | chip | face | curve | arm | scan`.
+- **Case study**: add screenshots to `public/projects/<name>/` and copy the Mu’ayin block in `projects.js` (`cases`).
 - **New section**: create `src/sections/name.js` and add it to `src/sections/index.js`.
+
+## The 3D particle system (motion)
+
+- `src/gl/shapes.js` — the shapes: `core`, `network`, `signals`, `cloud`, `embedding`, `ring` (+ size/orientation in `SHAPE_META`).
+- A section picks its shape with `data-shape="network"` (`data-shape="none"` fades it out for reading) and contains one empty `<div data-stage>`; the particles fly to that box.
+- `data-shape-scrub` on a section = the previous shape transforms into this one while you scroll (hero → about).
+- `src/gl/shaders.js` — look of the particles (size, pulses, glow). `src/lib/motion.js` — text reveals and scroll triggers.
+- Users with "reduce motion" turned on get a still version automatically.
 
 ## If something breaks
 
