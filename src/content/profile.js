@@ -1,6 +1,6 @@
 // Personal details, links and navigation. Edit text here; the site updates automatically.
 export const profile = {
-  name: { en: 'Dyia Alqaisi', ar: 'ضياء القيسي' },
+  name: { en: 'Dyia Alqaisi', ar: 'Dyia Alqaisi' },   // the name is shown in Latin letters in both languages
   initials: 'DA',
   role: { en: 'AI Engineer & Cloud Solution Architect', ar: 'هندسة الذكاء الاصطناعي ومعمارية الحلول السحابية' },
   location: { en: 'Amman, Jordan', ar: 'عمّان، الأردن' },

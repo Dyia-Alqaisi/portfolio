@@ -28,6 +28,7 @@ const fromLib = (y) => `M382 220 C340 220 338 242 300 242 C262 242 262 ${y} 226 
 export const agentic = {
   id: 'agentic',
   summary: L.summary,
+  tag: { en: 'Illustrative workflow · real ad thumbnails', ar: 'سير عمل توضيحي · صور إعلانات حقيقية' },
   svg: () => `
   <svg viewBox="0 0 800 460" role="img" aria-label="${t(L.summary)}">
     ${defs(ID)}
@@ -109,7 +110,7 @@ export const agentic = {
     tl.set(q('.ag-diff'), { opacity: 0 }).set('#ag-merged', { opacity: 0 }).set(q('.ag-thumb'), { opacity: 0, y: 10 });
 
     beat(0);
-    focus(tl, svg, ['agents', 'library'], { s: 1.04, x: 60, y: 0 }, 0.05);
+    focus(tl, svg, ['agents', 'library'], { s: 1.04, x: 60, y: 0 }, 0.05, ['agents']);
     tl.fromTo(q('.ag-agent'), { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.45, stagger: 0.09, ease: 'power3.out' }, '<')
       .fromTo('#ag-lib', { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.55, ease: 'power3.out' }, '-=0.25');
 

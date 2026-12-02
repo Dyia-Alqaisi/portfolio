@@ -11,7 +11,7 @@
   box-shadow: var(--shadow);
 }
 .story__stage svg { display: block; width: 100%; height: auto; }
-.story__tag { position: absolute; bottom: 10px; inset-inline-end: 14px; font: 500 10.5px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.story__tag { position: absolute; bottom: 10px; inset-inline-end: 14px; font: 500 12px/1.2 var(--font-body); color: var(--muted); padding: 5px 10px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 60%, transparent); }
 [dir='rtl'] .story__stage svg { transform: scaleX(-1); }
 [dir='rtl'] .story__stage svg .tx { transform: scaleX(-1); transform-box: fill-box; transform-origin: center; }
 

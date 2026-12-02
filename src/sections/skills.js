@@ -5,7 +5,7 @@ import '../styles/skills.css';
 export default {
   id: 'skills',
   render: () => `
-  <section class="section" id="skills" data-shape="embedding" data-shape-fade="1">
+  <section class="section" id="skills">
     <div class="wrap">
       <div class="stage-row">
         <div class="section-head">

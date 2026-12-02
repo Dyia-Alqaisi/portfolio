@@ -17,7 +17,7 @@ export default {
       { icon: 'youtube', label: contact.labels.youtube, value: '@alq-ai', href: L.youtube, ext: true },
     ];
     return `
-  <section class="section contact" id="contact" data-shape="ring" data-shape-fade="1">
+  <section class="section contact" id="contact">
     <div class="wrap">
       <div class="stage-row contact__row">
         <div class="contact__head">
@@ -30,7 +30,7 @@ export default {
             <a class="btn" href="./${profile.vcard}" download data-magnetic>${icons.contact} ${t(contact.labels.save)}</a>
           </div>
         </div>
-        <div class="stage stage--square" data-stage aria-hidden="true"></div>
+        <div class="orb"><a href="mailto:${L.email}"><small>${t(contact.labels.email)}</small><strong dir="ltr">${L.email}</strong></a></div>
       </div>
       <ul class="contact__list" data-stagger>
         ${items.map((i) => `

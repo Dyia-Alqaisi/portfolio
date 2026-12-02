@@ -2,11 +2,13 @@ import { cloud } from '../content/cloud.js';
 import { t } from '../lib/i18n.js';
 import { icons } from '../lib/icons.js';
 import '../styles/cloud.css';
+import { storyMarkup, mountStory } from '../lib/storyboard.js';
+import { cloudwork } from '../explainers/cloudwork.js';
 
 export default {
   id: 'cloud',
   render: () => `
-  <section class="section" id="cloud" data-shape="cloud" data-shape-fade="1">
+  <section class="section" id="cloud" >
     <div class="wrap">
       <div class="stage-row">
         <div class="section-head">
@@ -14,16 +16,8 @@ export default {
           <h2 data-split>${t(cloud.title)}</h2>
           <p data-reveal>${t(cloud.intro)}</p>
         </div>
-        <div class="stage stage--tall" data-stage aria-hidden="true"><span class="stage__label" dir="ltr">requirements → architecture → price</span></div>
       </div>
-      <ol class="csteps" data-stagger>
-        ${cloud.steps.map((s, i) => `
-        <li class="cstep" data-reveal>
-          <span class="cstep__n" dir="ltr">${String(i + 1).padStart(2, '0')}</span>
-          <strong>${t(s.k)}</strong>
-          <span>${t(s.v)}</span>
-        </li>`).join('')}
-      </ol>
+      <div class="case__story">${storyMarkup(cloudwork)}</div>
       <div class="cevidence" data-reveal>
         <h3 class="label">${t(cloud.evidence.label)}</h3>
         <ul>
@@ -38,4 +32,6 @@ export default {
       </div>
     </div>
   </section>`,
+
+  init() { mountStory(cloudwork); },
 };

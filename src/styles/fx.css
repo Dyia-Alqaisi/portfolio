@@ -42,4 +42,38 @@
 /* Old per-section WebGL stages are not used in this direction. */
 .stage { display: none; }
 .stage-row { grid-template-columns: 1fr; }
+.contact__row { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+@media (max-width: 900px) { .contact__row { grid-template-columns: 1fr; } }
 .case__story { margin-top: clamp(24px, 4vw, 40px); }
+
+/* ── Light in the Cloud: shared glass material for the remaining sections ── */
+.skills .skill {
+  background: var(--panel); border: 1px solid var(--edge); border-radius: var(--radius);
+  padding: 24px 24px 22px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--shadow); transition: transform .4s var(--ease), border-color .3s;
+}
+.skills .skill::before { top: -1px; inset-inline-start: 24px; width: 40px; height: 2px; border-radius: 2px; background: var(--c-input); }
+.skills .skill:nth-child(3n+2)::before { background: var(--c-think); }
+.skills .skill:nth-child(3n)::before { background: var(--c-out); }
+.skills .skill:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--c-out) 45%, var(--edge)); }
+.skills .skill:hover::before { width: calc(100% - 48px); }
+.skills { gap: 16px; margin-top: 24px; }
+
+.about2 h2 { max-width: 14ch; }
+.facts2 { background: var(--panel); border: 1px solid var(--edge); border-radius: var(--radius); padding: 4px 22px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.facts2 > div:last-child { border-bottom: 0; }
+
+/* Contact: a light source to end on */
+.contact__row { align-items: center; }
+.orb { position: relative; width: min(100%, 420px); aspect-ratio: 1; margin-inline: auto; display: grid; place-items: center; }
+.orb::before, .orb::after { content: ''; position: absolute; inset: 8%; border-radius: 50%; }
+.orb::before { inset: 16%; background: conic-gradient(from 0deg, var(--c-input), var(--c-think), var(--c-out), var(--c-input)); filter: blur(16px); opacity: .5; animation: orb-spin 14s linear infinite; }
+.orb::after { inset: 22%; background: radial-gradient(circle at 40% 35%, color-mix(in srgb, #fff 70%, var(--c-out)), color-mix(in srgb, var(--c-out) 40%, transparent) 40%, transparent 70%); animation: orb-breathe 5s ease-in-out infinite; }
+.orb a { position: relative; z-index: 1; display: grid; place-items: center; gap: 6px; text-align: center; padding: 20px 26px; border-radius: 999px; background: var(--panel); border: 1px solid var(--edge); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: var(--shadow); transition: transform .4s var(--ease); }
+.orb a:hover { transform: scale(1.04); }
+.orb small { font: 500 11px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.orb strong { font: 600 clamp(16px, 1.6vw, 20px)/1.2 var(--font-display); }
+[data-theme='light'] .orb::before { opacity: .35; }
+@keyframes orb-spin { to { transform: rotate(360deg); } }
+@keyframes orb-breathe { 50% { transform: scale(1.08); opacity: .8; } }
+@media (prefers-reduced-motion: reduce) { .orb::before, .orb::after { animation: none; } }

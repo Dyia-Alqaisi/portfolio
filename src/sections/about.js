@@ -6,7 +6,7 @@ import '../styles/about.css';
 export default {
   id: 'about',
   render: () => `
-  <section class="section" id="about" data-shape="none">
+  <section class="section" id="about">
     <div class="wrap about2">
       <div class="section-head">
         <span class="eyebrow" data-reveal>${t(about.eyebrow)}</span>

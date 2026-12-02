@@ -1,9 +1,8 @@
-// "ضياء — Light in the Cloud": a luminous cloud that thinks.
+// "Light in the Cloud": a luminous cloud that thinks.
 //   body   – depth-sorted soft sprites with coherent world-space lighting (bright upper lobes, dark underside)
 //   rim    – an additive pass on the lit edge (dark theme) so the cloud glows rather than smokes
 //   mind   – a neural graph inside; a 12 s cycle: receive → interpret → route → deliver
 //   ports  – three service platforms under the base (the cloud platform), lit when work arrives
-//   ضياء   – the owner's name (it means "light"), written in calligraphy by a wipe of light
 import * as THREE from 'three';
 import { reducedMotion } from '../lib/motion.js';
 
@@ -14,9 +13,9 @@ const PALETTE = {
     port: '#121937', portEdge: '#5d74c9', glow: THREE.AdditiveBlending,
   },
   light: {
-    shadow: '#9baac4', lit: '#ffffff', rim: '#ffffff', alpha: 0.15, rimAlpha: 0,
+    shadow: '#9aa8c2', lit: '#ffffff', rim: '#ffffff', alpha: 0.13, rimAlpha: 0,
     input: '#2a5bd7', think: '#5b3fd0', out: '#0f8f7e', node: '#3a4f9a', edge: '#7a8cc8', edgeBase: 0.08,
-    port: '#e9edf5', portEdge: '#9baac4', glow: THREE.NormalBlending,
+    port: '#dfe5f0', portEdge: '#3f5180', glow: THREE.NormalBlending,
   },
 };
 
@@ -83,22 +82,6 @@ void main() { vAct = aAct; gl_Position = projectionMatrix * modelViewMatrix * ve
 const edgeFS = /* glsl */`
 uniform float uBase; uniform vec3 uColor, uHot; varying float vAct;
 void main() { gl_FragColor = vec4(mix(uColor, uHot, vAct), uBase + vAct * .8); }`;
-
-// The calligraphy plane: a wipe of light writes ضياء right-to-left.
-const wordVS = /* glsl */`varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`;
-const wordFS = /* glsl */`
-uniform sampler2D uMap, uGlowMap; uniform float uReveal, uFade, uLight; uniform vec3 uColor;
-varying vec2 vUv;
-void main() {
-  float edge = 1. - uReveal * 1.15;                       // wipe travels right → left
-  float m = smoothstep(edge - .02, edge + .1, vUv.x);
-  float spark = exp(-pow((vUv.x - edge - .04) * 28., 2.)) * step(.001, uReveal) * (1. - step(.999, uReveal));
-  float ink = texture2D(uMap, vUv).a, glow = texture2D(uGlowMap, vUv).a;
-  float a = (ink * m * .85 + glow * m * mix(.3, .18, uLight) + glow * spark * 1.6) * uFade;
-  if (a < .01) discard;
-  vec3 col = mix(uColor, vec3(1.), ink * (1. - uLight) * .35 + spark * .6);
-  gl_FragColor = vec4(col, min(a, 1.));
-}`;
 
 export function createCloud(canvas) {
   const mobile = matchMedia('(max-width: 760px)').matches;
@@ -189,9 +172,9 @@ export function createCloud(canvas) {
   // ── Ports: service platforms + stems ──
   const icons = ['model', 'api', 'data'].map(iconTexture);
   const portMeshes = PORTS.map(([x, y, z], k) => {
-    const m = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.06, 0.34), new THREE.MeshStandardMaterial({ roughness: 0.6, metalness: 0.05 }));
+    const m = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.07, 0.42), new THREE.MeshStandardMaterial({ roughness: 0.6, metalness: 0.05 }));
     m.position.set(x, y, z);
-    const top = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.26), new THREE.MeshBasicMaterial({ transparent: true, map: icons[k] }));
+    const top = new THREE.Mesh(new THREE.PlaneGeometry(0.52, 0.34), new THREE.MeshBasicMaterial({ transparent: true, map: icons[k] }));
     top.rotation.x = -Math.PI / 2; top.position.y = 0.037; m.add(top);
     group.add(m);
     return { m, top };
@@ -218,13 +201,6 @@ export function createCloud(canvas) {
   const gMat = new THREE.ShaderMaterial({ vertexShader: glowVS, fragmentShader: glowFS, transparent: true, depthWrite: false, uniforms: { uScale: { value: 11 }, uPixel: { value: dpr }, uLight: { value: 0 } } });
   const glow = new THREE.Points(gGeo, gMat); glow.renderOrder = 3; group.add(glow);
 
-  // ── ضياء calligraphy ──
-  const word = makeWordTextures('ضياء');
-  const wordMat = new THREE.ShaderMaterial({ vertexShader: wordVS, fragmentShader: wordFS, transparent: true, depthWrite: false,
-    uniforms: { uMap: { value: word.ink }, uGlowMap: { value: word.glow }, uReveal: { value: 0 }, uFade: { value: 0 }, uLight: { value: 0 }, uColor: { value: new THREE.Color() } } });
-  const wordPlane = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 1.1), wordMat);
-  wordPlane.position.set(0, 0.28, 0.95); wordPlane.renderOrder = 4; group.add(wordPlane);
-
   // ── Theme ──
   let pal;
   const C = (h) => new THREE.Color(h);
@@ -236,8 +212,6 @@ export function createCloud(canvas) {
     gMat.blending = pal.glow; eMat.blending = pal.glow; gMat.needsUpdate = eMat.needsUpdate = true;
     gMat.uniforms.uLight.value = light ? 1 : 0;
     eMat.uniforms.uBase.value = pal.edgeBase; eMat.uniforms.uColor.value.set(pal.edge); eMat.uniforms.uHot.value.set(pal.think);
-    wordMat.uniforms.uLight.value = light ? 1 : 0; wordMat.uniforms.uColor.value.set(pal.out);
-    wordMat.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending; wordMat.needsUpdate = true;
     portMeshes.forEach(({ m }) => { m.material.color.set(pal.port); });
     stemMat.color.set(pal.portEdge);
   }
@@ -269,14 +243,6 @@ export function createCloud(canvas) {
     exits.forEach((ei, k) => packets.push({ from: nodes[ei].p, to: new THREE.Vector3(PORTS[k][0], PORTS[k][1] + 0.05, PORTS[k][2]), t0: t + k * 0.3, dur: 0.9, color: 'think', then: () => { portActiveUntil[k] = clock.t + 3.2; } }));
     packets.push({ from: new THREE.Vector3(PORTS[1][0], PORTS[1][1], PORTS[1][2]), to: new THREE.Vector3(3.0, -1.0, 0.4), t0: t + 2.6, dur: 1.5, color: 'out' });
   }
-  // Word timing: first reveal early (3.2–8 s), then every second cycle (5.8–10.4 s).
-  function wordAt(ct) {
-    const first = cycleNo === 1, show = first || cycleNo % 2 === 1;
-    if (!show) return { reveal: 0, fade: 0 };
-    const s = first ? 3.2 : 5.8;
-    return { reveal: THREE.MathUtils.clamp((ct - s) / 1.3, 0, 1), fade: smooth(ct, s, s + 0.2) * (1 - smooth(ct, s + 3.5, s + 4.4)) };
-  }
-
   const pointer = { x: 9, y: 9, last: -9, pending: -1 };
   canvas.parentElement.addEventListener('pointermove', (e) => {
     const b = canvas.getBoundingClientRect();
@@ -321,9 +287,7 @@ export function createCloud(canvas) {
     bodyMat.uniforms.uTime.value = rimMat.uniforms.uTime.value = t;
     group.rotation.y = Math.sin(t * 0.05) * 0.16 + (Math.abs(pointer.x) < 2 ? pointer.x * 0.05 : 0);
 
-    const w = reducedMotion ? { reveal: 1, fade: 1 } : wordAt(ct);
-    wordMat.uniforms.uReveal.value = w.reveal; wordMat.uniforms.uFade.value = w.fade;
-    const quiet = 1 - 0.6 * w.fade;                 // the graph steps back while the name is written
+    const quiet = 1;
 
     const cTh = C(pal.think), cNode = C(pal.node);
     nodes.forEach((n, i) => {
@@ -341,7 +305,7 @@ export function createCloud(canvas) {
       const on = t < portActiveUntil[k] ? smooth(portActiveUntil[k] - t, 0, 0.6) : 0;
       m.material.emissive.copy(cOut).multiplyScalar(on * 0.55);
       top.material.color.copy(cEdge).lerp(cOut, on);
-      top.material.opacity = 0.55 + on * 0.45;
+      top.material.opacity = 0.8 + on * 0.2;
       m.position.y = PORTS[k][1] + on * 0.03;
     });
 
@@ -366,23 +330,6 @@ export function createCloud(canvas) {
   }
   raf = requestAnimationFrame(loop);
   return { recolor: () => { recolor(); if (!raf) raf = requestAnimationFrame(loop); } };
-}
-
-// ضياء in Aref Ruqaa (calligraphic), as a crisp ink texture + a blurred glow texture.
-function makeWordTextures(text) {
-  const W = 1024, H = 490;
-  const draw = (blur) => {
-    const c = document.createElement('canvas'); c.width = W; c.height = H;
-    const g = c.getContext('2d');
-    g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.font = '700 300px "Aref Ruqaa", "IBM Plex Sans Arabic", serif';
-    if (blur) { g.filter = `blur(${blur}px)`; }
-    g.fillText(text, W / 2, H / 2 + 30);
-    const tex = new THREE.CanvasTexture(c);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    return tex;
-  };
-  return { ink: draw(0), glow: draw(18) };
 }
 
 // Small service icons for the platform tops: model (neural), API (</>), data (cylinder).

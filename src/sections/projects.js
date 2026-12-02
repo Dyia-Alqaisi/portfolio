@@ -8,6 +8,9 @@ import '../styles/story.css';
 import { storyMarkup, mountStory } from '../lib/storyboard.js';
 import { muayin as muStory } from '../explainers/muayin.js';
 import { agentic as agStory } from '../explainers/agentic.js';
+import { rukon as rkStory } from '../explainers/rukon.js';
+import { emotioncam as emStory } from '../explainers/emotioncam.js';
+import { natural as niStory } from '../explainers/natural.js';
 
 const L = projects.labels;
 const playIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
@@ -79,28 +82,19 @@ const muayin = (c) => {
 };
 
 const rukon = (c) => `
-  <article class="case case--rukon" id="case-${c.id}" data-shape="signals" data-shape-fade="1">
-    <div class="case__split">
-      <div class="case__body">
-        <header class="case__head" data-stagger>
-          <span class="proj__kicker" data-reveal>${t(c.kicker)}</span>
-          <h3 class="case__name" data-split>${c.name}</h3>
-          <p class="case__title" data-reveal>${t(c.title)}</p>
-        </header>
+  <article class="case case--rukon" id="case-${c.id}">
+    <header class="case__head" data-stagger>
+      <span class="proj__kicker" data-reveal>${t(c.kicker)}</span>
+      <h3 class="case__name" data-split>${c.name}</h3>
+      <p class="case__title" data-reveal>${t(c.title)}</p>
+    </header>
+    <div class="case__story">${storyMarkup(rkStory)}</div>
+    <div class="case__intro">
+      <div>
         <p class="case__text" data-reveal>${t(c.text)}</p>
         <p class="case__metric" data-reveal><strong dir="ltr">${c.metric.value}</strong> ${t(c.metric.label)}</p>
-        <p class="stack" data-reveal>${c.stack.map((x) => `<span>${x}</span>`).join('')}</p>
-        <div data-reveal>${actions(c)}</div>
       </div>
-      <div class="case__side">
-        <div class="stage stage--band" data-stage aria-hidden="true"><span class="stage__label" dir="ltr">ECG · EDA · EMG · RESP</span></div>
-        <div class="pipe__wrap">
-          <ol class="pipe" aria-label="${c.name}">
-            ${c.pipeline.map((s) => `<li class="pipe__node"><span class="pipe__k">${t(s.k)}</span><span class="pipe__v">${t(s.v)}</span></li>`).join('')}
-          </ol>
-          <button type="button" class="pipe__replay">↻ ${t(projects.replay)}</button>
-        </div>
-      </div>
+      <div data-reveal>${actions(c)}<p class="stack" style="margin-top:16px">${c.stack.map((x) => `<span>${x}</span>`).join('')}</p></div>
     </div>
   </article>`;
 
@@ -167,8 +161,7 @@ export default {
   </section>`,
 
   init() {
-    mountStory(muStory);
-    mountStory(agStory);
+    [muStory, rkStory, agStory].forEach(mountStory);
     // Screenshot lightbox (native <dialog>, Esc closes).
     let dlg = document.getElementById('zoom');
     if (!dlg) {
@@ -208,16 +201,31 @@ export default {
   },
 };
 
+const smallCase = (p, story) => `
+  <article class="case case--small" id="case-${story.id}">
+    <header class="case__head" data-stagger>
+      <span class="proj__kicker" data-reveal>${t(p.kicker)}</span>
+      <h3 class="case__name case__name--sm" data-split>${p.name}</h3>
+      <p class="case__title" data-reveal>${t(p.text)}</p>
+    </header>
+    <div class="case__story">${storyMarkup(story)}</div>
+    <div class="case__foot" data-reveal>
+      <p class="stack">${p.tags.map((x) => `<span>${x}</span>`).join('')}</p>
+      ${p.links.map((l) => `<a class="btn" href="${l.href}" target="_blank" rel="noopener" data-magnetic>${icons.github} ${l.label} ${icons.arrowUpRight}</a>`).join('')}
+    </div>
+  </article>`;
+
 export const moreWork = {
   id: 'more',
   render: () => `
-  <section class="section section--tight" id="more" data-shape="none">
+  <section class="section section--tight" id="more">
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow" data-reveal>${t(projects.moreEyebrow)}</span>
         <h2 data-split>${t(projects.moreTitle)}</h2>
       </div>
-      <div class="proj-grid" data-stagger>${projects.more.slice(1).map(card).join('')}</div>
+      ${smallCase(projects.more[1], emStory)}
+      ${smallCase(projects.more[2], niStory)}
       <details class="archive" data-reveal>
         <summary class="label">${t(projects.archiveTitle)} (${projects.archive.length})</summary>
         <ul>${projects.archive.map((a) => `<li>${a.href ? `<a href="${a.href}" target="_blank" rel="noopener">${t(a.name)} ${icons.arrowUpRight}</a>` : t(a.name)}</li>`).join('')}</ul>
@@ -226,22 +234,6 @@ export const moreWork = {
   </section>`,
 
   init() {
-    const grid = document.querySelector('#more .proj-grid');
-    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add('is-in')), { threshold: 0.35 });
-    grid.querySelectorAll('.proj').forEach((c) => io.observe(c));
-    if (reducedMotion || !matchMedia('(hover: hover)').matches) return;
-    grid.addEventListener('pointermove', (e) => {
-      const c = e.target.closest('.proj');
-      if (!c) return;
-      const r = c.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      c.style.setProperty('--mx', `${x * 100}%`);
-      c.style.setProperty('--my', `${y * 100}%`);
-      gsap.to(c, { rotateY: (x - 0.5) * 5, rotateX: (0.5 - y) * 5, duration: 0.5, ease: 'power2.out', transformPerspective: 900 });
-    });
-    grid.addEventListener('pointerout', (e) => {
-      const c = e.target.closest('.proj');
-      if (c && !c.contains(e.relatedTarget)) gsap.to(c, { rotateY: 0, rotateX: 0, duration: 0.6, ease: 'power2.out' });
-    });
+    [emStory, niStory].forEach(mountStory);
   },
 };

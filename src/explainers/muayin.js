@@ -32,6 +32,7 @@ const miniCar = (x, y) => `<g transform="translate(${x} ${y}) scale(.22)">${car}
 export const muayin = {
   id: 'muayin',
   summary: L.summary,
+  tag: { en: 'Illustration · demo prices', ar: 'رسم توضيحي · أسعار تجريبية' },
   svg: () => `
   <svg viewBox="0 0 800 460" role="img" aria-label="${t(L.summary)}">
     ${defs(ID)}
@@ -151,7 +152,7 @@ export const muayin = {
 
     // 5 · the evidence travels into the estimate row
     beat(4);
-    focus(tl, svg, ['surface', 'estimate'], { s: 1.05, x: -60, y: 0 }, '+=0.15');
+    focus(tl, svg, ['surface', 'estimate'], { s: 1.05, x: -60, y: 0 }, '+=0.15', ['estimate']);
     tl.to('#mu-estz', { opacity: 1, duration: 0.35, ease: out }, '<')
       .to('#mu-token', { attr: { cx: 600, cy: 136 }, duration: 0.65, ease: io }, '<0.1')
       .to('#mu-token', { opacity: 0, duration: 0.15 }, '-=0.05')
@@ -161,7 +162,7 @@ export const muayin = {
 
     // 6 · a person decides — the AI never approves on its own
     beat(5);
-    focus(tl, svg, ['review', 'estimate'], { s: 1.08, x: 10, y: -50 }, '+=0.25');
+    focus(tl, svg, ['review', 'estimate'], { s: 1.08, x: 10, y: -50 }, '+=0.25', ['review']);
     tl.to('#mu-reviewz', { opacity: 1, duration: 0.35, ease: out }, '<')
       .set('#mu-cursor', { opacity: 1, x: 330, y: 444 }, '-=0.1')
       .to('#mu-cursor', { x: 434, y: 398, duration: 0.7, ease: io })
@@ -173,7 +174,7 @@ export const muayin = {
 
     // 7 · the reviewed report — back to the whole picture
     beat(6);
-    focus(tl, svg, ['phone', 'surface', 'estimate', 'review', 'pdf'], { s: 1, x: 0, y: 0 }, '+=0.1', ['estimate', 'pdf']);
+    focus(tl, svg, ['phone', 'surface', 'estimate', 'review', 'pdf'], { s: 1, x: 0, y: 0 }, '+=0.1', ['pdf']);
     tl.fromTo('#mu-pdf', { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.55, ease: 'power3.out' }, '<0.1')
       .to('#mu-check', { strokeDashoffset: 0, duration: 0.4, ease: out }, '-=0.1');
   },

@@ -38,7 +38,7 @@ export function storyMarkup(story) {
     <div class="story__stage">
       <p class="story__summary">${t(story.summary)}</p>
       ${story.svg()}
-      <span class="story__tag">${t(ui.illus)}</span>
+      <span class="story__tag">${t(story.tag || ui.illus)}</span>
     </div>
     <figcaption class="story__bar">
       <p class="story__caption" aria-live="polite"><span class="story__n" dir="ltr">01</span><span class="story__text">${t(story.beats[0])}</span></p>

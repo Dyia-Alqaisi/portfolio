@@ -61,12 +61,8 @@ export default {
     tick();
     clockTimer = setInterval(tick, 30000);
     if (document.documentElement.classList.contains('pre-done')) document.querySelectorAll('.hero__in, .hero__name').forEach((el) => { el.style.opacity = 1; });
-    // The calligraphy needs its font before the texture is drawn.
-    const fontReady = document.fonts?.load('700 100px "Aref Ruqaa"').catch(() => {}) ?? Promise.resolve();
-    Promise.race([fontReady, new Promise((r) => setTimeout(r, 1500))]).then(() => {
-      cloud = createCloud(document.querySelector('.hero__canvas'));
-      if (!cloud) document.querySelector('.hero__cloud')?.classList.add('is-static');
-    });
+    cloud = createCloud(document.querySelector('.hero__canvas'));
+    if (!cloud) document.querySelector('.hero__cloud')?.classList.add('is-static');
     if (!themeBound) { themeBound = true; onThemeChange(() => cloud?.recolor()); }
   },
 };

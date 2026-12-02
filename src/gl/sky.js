@@ -1,4 +1,4 @@
-// Page background: refracted light through a soft atmosphere (ضياء = light).
+// Page background: refracted light through a soft atmosphere .
 // Three broad oblique light ribbons drift slowly; a low-frequency haze and static grain keep it
 // from feeling like a flat gradient. Rendered at reduced resolution, ~30 fps, paused when hidden.
 import * as THREE from 'three';
